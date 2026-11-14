@@ -34,6 +34,18 @@ class StoreTest < Minitest::Test
     assert_equal 0, @s.count("nope")
   end
 
+  def test_part2_count_tracks_overwrites
+    part 2
+    @s.set("a", "high")
+    @s.set("b", "low")
+    @s.set("a", "low")
+    assert_equal [0, 2], [@s.count("high"), @s.count("low")]
+    @s.set("a", "low")
+    assert_equal 2, @s.count("low")
+    @s.delete("b")
+    assert_equal 1, @s.count("low")
+  end
+
   def test_part3_nested_rollback
     part 3
     @s.set("a", 10)
