@@ -25,19 +25,34 @@ store.delete("m1:risk")  # => true  (false if the key did not exist)
 
 ## Part 3: nested transactions
 
-- `begin_tx` opens a transaction. Transactions can nest.
-- `rollback` undoes every change since the most recent `begin_tx` and closes it. Returns `false` if no transaction is open.
-- `commit` makes ALL open transactions permanent and closes them. Returns `false` if none are open.
-- `get` and `count` always reflect the current (uncommitted) state.
+Think of a transaction as a **save point**. Every `set`/`delete` after it can still be undone.
+
+- `begin_tx` opens a new save point. Save points can **nest** (you can open one while another is open).
+- `rollback` undoes every change since the **most recent** `begin_tx`, and closes that one save point. Returns `true`, or `false` if no transaction is open.
+- `commit` keeps ALL changes and closes **every** open save point at once. Returns `true`, or `false` if none are open.
+- `rollback` and `commit` return only `true`/`false`; read the restored data with `get`.
+- `get` and `count` always reflect the current (uncommitted) state, and must also be correct after a rollback.
 
 ```ruby
 store.set("a", 10)
-store.begin_tx
+store.begin_tx          # save point 1
 store.set("a", 20)
-store.begin_tx
+store.begin_tx          # save point 2 (nested)
 store.delete("a")
-store.rollback   # a == 20
-store.rollback   # a == 10
+store.get("a")          # => nil  (uncommitted changes are visible)
+store.rollback          # => true  back to save point 2: a == 20
+store.rollback          # => true  back to save point 1: a == 10
+store.rollback          # => false nothing open
+```
+
+```ruby
+store.begin_tx
+store.set("a", 1)
+store.begin_tx
+store.set("b", 2)
+store.commit            # => true  keeps a and b, closes BOTH save points
+store.rollback          # => false nothing left to undo
+store.commit            # => false nothing open
 ```
 
 ---
