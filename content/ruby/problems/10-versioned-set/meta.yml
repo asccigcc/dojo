@@ -1,0 +1,7 @@
+---
+slug: '10-versioned-set'
+title: Versioned Set
+category: versioning
+position: 10
+code_path: work/10_versioned_set.rb
+test_path: tests/10_versioned_set_test.rb
