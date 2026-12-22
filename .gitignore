@@ -19,3 +19,8 @@
 node_modules
 *.local
 .vite-ssg-temp
+
+# Python runner local venv and caches
+/runners/python/.venv
+__pycache__/
+.pytest_cache/

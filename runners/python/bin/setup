@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Creates runners/python/.venv (Python 3.12+ with pytest) for the dev-only
+# runner and for the RSpec specs that exercise the Python harness locally.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python="${DOJO_PYTHON_BOOTSTRAP:-}"
+if [ -z "$python" ]; then
+  for candidate in python3.13 python3.12 python3.14 python3; do
+    if command -v "$candidate" >/dev/null && "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
+      python="$candidate"; break
+    fi
+  done
+fi
+[ -n "$python" ] || { echo "Python 3.12+ not found. Install it, or set DOJO_PYTHON_BOOTSTRAP." >&2; exit 1; }
+"$python" -m venv .venv
+.venv/bin/pip install --quiet --disable-pip-version-check -r requirements.txt
+echo "Python runner venv ready: $(.venv/bin/python --version) in runners/python/.venv"

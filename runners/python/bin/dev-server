@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Dev-only: runs the Python runner on 127.0.0.1:9393 WITHOUT the container
+# sandbox. Prefer `docker compose up`, which runs it hardened.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[ -x .venv/bin/python ] || bin/setup
+echo "WARNING: NOT SANDBOXED. Starting the Dojo Python runner as $(whoami) on 127.0.0.1:${PYTHON_RUNNER_PORT:-9393}." >&2
+exec .venv/bin/python server.py --host 127.0.0.1 --port "${PYTHON_RUNNER_PORT:-9393}"
