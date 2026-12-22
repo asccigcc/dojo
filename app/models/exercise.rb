@@ -10,10 +10,12 @@ class Exercise < ApplicationRecord
   has_many :progresses, dependent: :delete_all
 
   validates :slug, presence: true, uniqueness: true, format: { with: SLUG_FORMAT }
-  validates :title, :category, :language, :position, presence: true
+  validates :title, :category, :position, presence: true
+  validates :language, inclusion: { in: Language.keys }
   validates :parts_count, numericality: { greater_than: 0 }
 
   scope :in_catalog_order, -> { order(:position) }
+  scope :in_language, ->(language) { where(language:) }
 
   # @return [String] the slug, so routes read /exercises/warmup-a01
   def to_param = slug

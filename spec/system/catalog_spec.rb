@@ -8,13 +8,13 @@ RSpec.describe "Catalog" do
     sign_in_as("Ana")
   end
 
-  it "groups exercises by kind and category and links to each one" do
+  it "groups exercises by language, kind and category and links to each one" do
     click_on "Catalog"
 
-    warmups = find("section", text: /\AWarm-ups/)
-    expect(warmups).to have_css("h3", text: /set a: hashes and counting/i)
-    expect(warmups).to have_css("h3", text: /set b: sorting/i)
-    expect(find("section", text: /\AProblems/)).to have_css("h3", text: /intervals/i)
+    warmups = find("section#ruby section[data-kind='warmup']")
+    expect(warmups).to have_css("h4", text: /set a: hashes and counting/i)
+    expect(warmups).to have_css("h4", text: /set b: sorting/i)
+    expect(find("section#ruby section[data-kind='problem']")).to have_css("h4", text: /intervals/i)
 
     click_on "Coverage Windows"
 

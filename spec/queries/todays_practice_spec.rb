@@ -55,4 +55,27 @@ RSpec.describe TodaysPractice do
 
     expect(today.problem).to be_nil
   end
+
+  describe "per language" do
+    let!(:py_warmup) { create(:exercise, :python, slug: "python-warmup-a01", category: "lists-and-slicing", position: 1) }
+    let!(:py_problem) { create(:exercise, :problem, :python_problem, slug: "python-01-first", position: 1) }
+
+    it "serves the learner's practice language, Ruby by default" do
+      expect([ today.warmup.exercise, today.problem.exercise ]).to eq([ a1, p1 ])
+    end
+
+    it "serves Python when the learner chose it" do
+      user.update!(practice_language: "python")
+
+      expect([ today.warmup.exercise, today.problem.exercise ]).to eq([ py_warmup, py_problem ])
+    end
+
+    it "does not let Ruby progress leak into Python's picks" do
+      progress(a1, next_review_at: now - 1.day, last_attempted_at: now - 2.days, last_result: "passed")
+
+      python_today = described_class.new(user, language: "python", now:)
+
+      expect(python_today.warmup).to have_attributes(exercise: py_warmup, reason: :new)
+    end
+  end
 end

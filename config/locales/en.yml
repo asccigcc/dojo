@@ -25,6 +25,7 @@ en:
       nothing_due: Nothing due. You are all caught up.
       done_today: Done today
       next_review: "(next review %{date})"
+      heading_in: 'Today''s practice: %{language}'
   activerecord:
     attributes:
       user:
@@ -47,6 +48,7 @@ en:
     counts: "%{runs} runs, %{assertions} assertions, %{failures} failures, %{errors} errors, %{skips} skips"
     duration: "%{ms} ms"
     output: Output
+    counts_without_assertions: "%{runs} runs, %{failures} failures, %{errors} errors, %{skips} skips"
   parts_component:
     current: Part %{number} of %{total}
     locked:
@@ -66,9 +68,12 @@ en:
   exercises:
     index:
       heading: Catalog
+      jump: Jump to language
     show:
       prelude: Data available to your code
-      warmup_rules: Your code runs after this data. The value of your last expression is your answer, compared with == to the expected value.
+      warmup_rules:
+        ruby: Your code runs after this data. The value of your last expression is your answer, compared with == to the expected value.
+        python: Your code runs after this data. The value of your last expression is your answer, compared with == to the expected value, and numbers must have the same type (3 is not 3.0, True is not 1). End with an expression, not an assignment.
       code_label: Your code
       reset: Reset to starter
       run: Run
@@ -82,22 +87,45 @@ en:
     warmup_plural: Warm-ups
     problem_plural: Problems
   categories:
-    hashes: 'Set A: hashes and counting'
-    sorting: 'Set B: sorting, min/max, ties'
-    enumerables: 'Set C: arrays and enumerables'
-    strings: 'Set D: strings and parsing'
-    structs-and-patterns: 'Set E: structs, intervals, small patterns'
-    sets: 'Set F: sets'
-    lists-and-hashes: 'Set G: more list and hash moves'
-    transactions: Transactions
-    intervals: Intervals
-    queues: Queues
-    scheduling: Scheduling
-    ledgers: Ledgers
-    parsing: Parsing
-    grouping: Grouping
-    records: Records and lookups
-    membership: Set membership
+    ruby:
+      hashes: 'Set A: hashes and counting'
+      sorting: 'Set B: sorting, min/max, ties'
+      enumerables: 'Set C: arrays and enumerables'
+      strings: 'Set D: strings and parsing'
+      structs-and-patterns: 'Set E: structs, intervals, small patterns'
+      sets: 'Set F: sets'
+      lists-and-hashes: 'Set G: more list and hash moves'
+      transactions: Transactions
+      intervals: Intervals
+      queues: Queues
+      scheduling: Scheduling
+      ledgers: Ledgers
+      parsing: Parsing
+      grouping: Grouping
+      records: Records and lookups
+      membership: Set membership
+      versioning: Versioning
+    python:
+      lists-and-slicing: 'Set A: lists and slicing'
+      dicts: 'Set B: dicts'
+      collections: 'Set C: collections'
+      sets: 'Set D: sets'
+      sorting: 'Set E: sorting with key, reverse, ties'
+      comprehensions: 'Set F: comprehensions and generators'
+      strings: 'Set G: strings and parsing'
+      dataclasses: 'Set H: dataclasses and typing'
+      itertools: 'Set I: itertools, zip, enumerate'
+      gotchas: 'Set J: gotchas'
+      transactions: Transactions
+      intervals: Intervals
+      queues: Queues
+      scheduling: Scheduling
+      ledgers: Ledgers
+      parsing: Parsing
+      grouping: Grouping
+      records: Records and lookups
+      membership: Set membership
+      versioning: Versioning
   exercise_card_component:
     start: Start
     reasons:
@@ -107,3 +135,8 @@ en:
   run_scope_component:
     runs_part: Run checks parts 1 to %{number}.
     runs_warmup: Run checks your last expression.
+  languages:
+    ruby: Ruby
+    python: Python
+  language_toggle_component:
+    label: Practice language

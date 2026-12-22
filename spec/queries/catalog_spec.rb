@@ -17,4 +17,15 @@ RSpec.describe Catalog do
     expect(sections.first.groups["sorting"].first.exercise).to eq(sorting)
     expect(sections.last.groups["intervals"].map(&:exercise)).to eq([ problem ])
   end
+
+  it "puts each language in its own sections, Ruby first" do
+    create(:exercise, :python, category: "dicts")
+    create(:exercise, category: "hashes")
+    create(:exercise, :problem, :python_problem)
+
+    sections = described_class.new(user).sections
+
+    expect(sections.map { |s| [ s.language, s.kind ] }).to eq([ %w[ruby warmup], %w[python warmup], %w[python problem] ])
+    expect(described_class.new(user).languages).to eq(%w[ruby python])
+  end
 end

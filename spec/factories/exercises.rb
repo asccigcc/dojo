@@ -11,6 +11,26 @@ FactoryBot.define do
     solution_code { "WORDS.tally" }
     expected_code { '{ "a" => 2, "b" => 1 }' }
 
+    trait :python do
+      sequence(:slug) { |n| "python-x#{n}" }
+      language { "python" }
+      prelude_code { "WORDS = ['a', 'b', 'a']" }
+      solution_code { "from collections import Counter\nCounter(WORDS)" }
+      expected_code { "{'a': 2, 'b': 1}" }
+    end
+
+    # Use with :problem.
+    trait :python_problem do
+      sequence(:slug) { |n| "python-problem-#{n}" }
+      language { "python" }
+      prelude_code { "import pytest\n" }
+      starter_code { "class Counter:\n    pass\n" }
+      test_code { "from dojo_helper import part\n" }
+      solution_code { "class Counter:\n    value = 0\n" }
+      code_path { "work/counter.py" }
+      test_path { "tests/test_counter.py" }
+    end
+
     trait :problem do
       sequence(:slug) { |n| "problem-#{n}" }
       kind { "problem" }

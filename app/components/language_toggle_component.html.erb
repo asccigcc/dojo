@@ -1,0 +1,7 @@
+<div class="flex items-center gap-2" role="group" aria-label="<%= t(".label") %>">
+  <% Language.all.each do |language| %>
+    <%= button_to language.label, practice_language_path, method: :patch,
+          params: { user: { practice_language: language.key } }, class: classes(language),
+          aria: { pressed: language.key == current } %>
+  <% end %>
+</div>

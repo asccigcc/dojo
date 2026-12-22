@@ -11,6 +11,7 @@ class User < ApplicationRecord
   validates :name, presence: true, length: { maximum: 40 },
     format: { with: NAME_FORMAT, allow_blank: true },
     uniqueness: { case_sensitive: false }
+  validates :practice_language, inclusion: { in: Language.keys }
 
   # Finds the user by name (case-insensitively) or creates one.
   #

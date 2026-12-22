@@ -11,8 +11,10 @@ class ResultsPanelComponent < ApplicationComponent
 
   def in_flight? = submission && !submission.finished?
 
+  # pytest does not count assertions, so a zero count is left out.
   def counts
-    t(".counts", runs: submission.runs, assertions: submission.assertions,
+    key = submission.assertions.positive? ? ".counts" : ".counts_without_assertions"
+    t(key, runs: submission.runs, assertions: submission.assertions,
       failures: submission.failures_count, errors: submission.errors_count, skips: submission.skips)
   end
 

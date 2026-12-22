@@ -1,30 +1,34 @@
 module Content
-  # Loads the versioned content files into the database. Idempotent: upserts
-  # by slug, so it runs on every boot and from db:seed. It never deletes an
-  # exercise, because that would delete the learner's history with it.
+  # Loads the versioned content files (content/<language>/) into the database.
+  # Idempotent: upserts by slug, so it runs on every boot and from db:seed. It
+  # never deletes an exercise, because that would delete the learner's
+  # history with it.
   class Importer
-    DEFAULT_ROOT = Rails.root.join("content/ruby")
+    DEFAULT_ROOT = Rails.root.join("content")
 
-    # @param root [Pathname] the language's content directory
+    # @param root [Pathname] the directory holding one subdirectory per language
     def initialize(root: DEFAULT_ROOT)
       @root = root
     end
 
-    # @return [Hash{Symbol=>Integer}] how many problems and warm-ups were loaded
+    # @return [Hash{String=>Hash}] per language: { problems: n, warmups: n }
     def call
       Exercise.transaction { (problem_sources + warmup_sources).each { |source| upsert(source) } }
-      { problems: problem_sources.size, warmups: warmup_sources.size }
+      libraries.to_h { |library| [ library.language.key, library.counts ] }
+    end
+
+    # @return [Array<Library>] languages that have a content directory
+    def libraries
+      @libraries ||= Language.all.filter_map do |language|
+        Library.new(@root.join(language.key), language) if @root.join(language.key).directory?
+      end
     end
 
     # @return [Array<WarmupSource>]
-    def warmup_sources
-      @warmup_sources ||= @root.glob("warmups/*/*.yml").sort.map { |path| WarmupSource.new(path, data_code) }
-    end
+    def warmup_sources = libraries.flat_map(&:warmup_sources)
 
     # @return [Array<ProblemSource>]
-    def problem_sources
-      @problem_sources ||= @root.glob("problems/*/meta.yml").sort.map { |meta| ProblemSource.new(meta.dirname, test_helper) }
-    end
+    def problem_sources = libraries.flat_map(&:problem_sources)
 
     private
 
@@ -33,9 +37,5 @@ module Content
       exercise.update!(source.attributes)
       PartSync.new(exercise, source.parts).call
     end
-
-    def data_code = @root.join("warmups/data.rb").read
-
-    def test_helper = @root.join("problems/test_helper.rb").read
   end
 end

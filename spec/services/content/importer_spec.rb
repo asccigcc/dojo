@@ -3,10 +3,10 @@ require "rails_helper"
 RSpec.describe Content::Importer do
   subject(:import) { described_class.new.call }
 
-  it "loads all 10 problems with their parts and all 70 warm-up reps" do
-    expect(import).to eq(problems: 10, warmups: 70)
-    expect(Exercise.problem.count).to eq(10)
-    expect(Exercise.warmup.count).to eq(70)
+  it "loads all 10 Ruby problems with their parts and all 70 Ruby warm-up reps" do
+    expect(import).to include("ruby" => { problems: 10, warmups: 70 })
+    expect(Exercise.in_language("ruby").problem.count).to eq(10)
+    expect(Exercise.in_language("ruby").warmup.count).to eq(70)
     expect(Part.count).to eq(Exercise.problem.sum(:parts_count))
   end
 

@@ -1,6 +1,6 @@
 module Checks
-  # Problem check: the kit's minitest file with PART=n, with the learner's
-  # code in place of the kit's work/ file.
+  # Problem check: the exercise's test file (minitest for Ruby, pytest for
+  # Python) with PART=n, with the learner's code in place of the kit's work/ file.
   class Problem
     # @param exercise [Exercise] a problem
     # @param code [String]
@@ -13,7 +13,7 @@ module Checks
 
     # @return [Hash]
     def payload
-      { mode: "minitest", entry: @exercise.test_path, env: { "PART" => @part.to_s }, timeout_s: TIMEOUT_S, files: }
+      { mode: language.test_mode, entry: @exercise.test_path, env: { "PART" => @part.to_s }, timeout_s: TIMEOUT_S, files: }
     end
 
     private
@@ -22,6 +22,8 @@ module Checks
       { helper_path => @exercise.prelude_code, @exercise.test_path => @exercise.test_code, @exercise.code_path => @code }
     end
 
-    def helper_path = File.join(File.dirname(@exercise.test_path), "test_helper.rb")
+    def helper_path = File.join(File.dirname(@exercise.test_path), language.test_helper)
+
+    def language = Language.fetch(@exercise.language)
   end
 end

@@ -15,17 +15,20 @@ class ScriptedRunnerClient
   end
 
   # @return [String] the learner code a payload carries
-  def self.code_of(payload) = payload[:files].fetch(payload[:mode] == "expression" ? "answer.rb" : payload[:files].keys.last)
+  def self.code_of(payload)
+    files = payload[:files]
+    payload[:mode] == "expression" ? files.find { |name, _| name.start_with?("answer.") }.last : files.values.last
+  end
 end
 
 # Helpers shared by the system specs.
 module SystemHelpers
   # Passes when the submitted code contains "solved" (problems) or equals
-  # "WORDS.tally" (warm-ups); everything else fails with a readable message.
+  # "WORDS.tally" / "Counter(WORDS)" (warm-ups); everything else fails.
   def script_runner
     ScriptedRunnerClient.new do |payload|
-      code = payload[:mode] == "expression" ? payload[:files]["answer.rb"] : payload[:files][payload[:files].keys.last]
-      code.include?("solved") || code.strip == "WORDS.tally" ? passed_result : failed_result
+      code = ScriptedRunnerClient.code_of(payload)
+      code.include?("solved") || [ "WORDS.tally", "Counter(WORDS)" ].include?(code.strip) ? passed_result : failed_result
     end.tap { |fake| allow(RunnerClient).to receive(:for).and_return(fake) }
   end
 

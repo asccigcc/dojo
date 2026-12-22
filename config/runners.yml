@@ -1,7 +1,8 @@
-# One entry per language. Every runner serves the same HTTP API (POST /run),
-# so adding a language is a new runner container plus one entry here, e.g.
-#   python:
-#     url: (read RUNNER_PYTHON_URL the same way)
+# One entry per language (see app/models/language.rb). Every runner serves the
+# same HTTP API (POST /run, GET /health). In Docker these point at the
+# runner-<language> containers; locally at the dev-only servers from bin/dev.
 shared:
   ruby:
     url: <%= ENV.fetch("RUNNER_RUBY_URL", "http://127.0.0.1:9292") %>
+  python:
+    url: <%= ENV.fetch("RUNNER_PYTHON_URL", "http://127.0.0.1:9393") %>

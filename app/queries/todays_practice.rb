@@ -1,13 +1,17 @@
-# Today's practice: one warm-up and one problem. For each kind it prefers
-# what you started today and have not passed yet, then the most overdue
-# review, then the next item you have never tried.
+# Today's practice: one warm-up and one problem in one language. For each
+# kind it prefers what you started today and have not passed yet, then the
+# most overdue review, then the next item you have never tried.
 class TodaysPractice
   Pick = Data.define(:exercise, :reason)
 
+  attr_reader :language
+
   # @param user [User]
+  # @param language [String] defaults to the learner's chosen practice language
   # @param now [Time]
-  def initialize(user, now: Time.current)
+  def initialize(user, language: user.practice_language, now: Time.current)
     @user = user
+    @language = language
     @now = now
   end
 
@@ -40,19 +44,21 @@ class TodaysPractice
   def most_overdue(kind) = of_kind(kind).due(@now).order(:next_review_at).first&.exercise
 
   def next_unseen(kind)
-    unseen = Exercise.where(kind:).where.not(id: @user.progresses.select(:exercise_id)).in_catalog_order
+    unseen = exercises.where(kind:).where.not(id: @user.progresses.select(:exercise_id)).in_catalog_order
     kind == "warmup" ? rotate(unseen.to_a) : unseen.first
   end
 
   def rotate(unseen)
-    order = Exercise.warmup.in_catalog_order.pluck(:category).uniq
+    order = exercises.warmup.in_catalog_order.pluck(:category).uniq
     last = of_kind("warmup").where.not(last_attempted_at: nil).order(last_attempted_at: :desc).first
     WarmupRotation.new(unseen, order:, after: last&.exercise&.category).next
   end
 
   def of_kind(kind) = progresses.where(exercises: { kind: })
 
-  def progresses = @user.progresses.joins(:exercise).includes(:exercise)
+  def progresses = @user.progresses.joins(:exercise).includes(:exercise).where(exercises: { language: })
+
+  def exercises = Exercise.in_language(language)
 
   def start_of_day = @now.beginning_of_day
 end
