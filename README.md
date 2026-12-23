@@ -1,13 +1,15 @@
 # Dojo
 
 A personal coding dojo: a tiny HackerRank/LeetCode for one person, run locally
-with Docker. Each day it serves **one warm-up rep and one multi-part problem**,
-checks your code in a sandboxed runner container, and brings items back on a
+with Docker. Each day it serves **one warm-up rep and one multi-part problem**
+in your chosen language (**Ruby** or **Python**). It checks your code in a
+sandboxed runner container for that language, and brings items back on a
 spaced-repetition schedule (1, 3, 7, 14, 30 days).
 
 - Rails 8.1, Ruby 3.4.7, SQLite (app data, Solid Queue jobs, Solid Cable broadcasts)
-- Hotwire (Turbo + Stimulus), Vite Ruby, Tailwind v4, CodeMirror 6, ViewComponent
-- A separate, hardened **runner container per language** (Ruby today) behind one HTTP API
+- Hotwire (Turbo + Stimulus), Vite Ruby, Tailwind v4, CodeMirror 6 (Ruby and Python modes), ViewComponent
+- A separate, hardened **runner container per language** (`runner-ruby`,
+  `runner-python`) behind one HTTP API
 
 ## Start it
 
@@ -15,36 +17,49 @@ spaced-repetition schedule (1, 3, 7, 14, 30 days).
 docker compose up --build
 ```
 
-Then open <http://127.0.0.1:3000>, type a username (no password), and start
-on **Today's practice**. On every boot the web container runs `db:prepare` and
+Then open <http://127.0.0.1:3000> and type a username (no password). Pick
+**Ruby** or **Python** with the toggle on **Today's practice**; your choice is
+remembered. On every boot the web container runs `db:prepare` and
 `dojo:import`, so content is always loaded. Data lives in the `dojo_storage`
-volume. `docker compose down -v` wipes it.
+volume, and `docker compose down -v` wipes it.
 
 ### Local development (no Docker)
 
 ```sh
 bundle install && npm install
+runners/python/bin/setup          # Python 3.12+ venv with pytest, in runners/python/.venv
 bin/rails db:prepare dojo:import
-bin/dev            # Vite + Rails (Solid Queue in Puma) + Ruby runner on :9292
+bin/dev            # Vite + Rails (Solid Queue in Puma) + Ruby runner :9292 + Python runner :9393
 ```
 
-`bin/dev` starts the runner in **NOT SANDBOXED dev mode**: your code runs as
-your own user with only rlimits and a timeout. There is no read-only
-filesystem and no network isolation. It prints a warning to say so.
+`bin/dev` starts both runners in **NOT SANDBOXED dev mode**: your code runs as
+your own user, with only rlimits and a timeout. There is no read-only
+filesystem and no network isolation, and the runners print a warning to say
+so.
 
 ### Tests and lint
 
 ```sh
-bundle exec rspec        # app, runner library, and every reference answer vs its own check
+bundle exec rspec        # app, both runners, browser specs, and every reference answer vs its own check
 bin/rubocop
-ruby script/smoke_test.rb http://127.0.0.1:3000   # end-to-end against a running app, incl. hostile snippets
+ruby script/smoke_test.rb http://127.0.0.1:3000   # end-to-end against a running app, incl. hostile snippets (Ruby and Python)
 ```
+
+`bundle exec rspec` needs the Python venv from `runners/python/bin/setup`. It
+uses that venv for two things: the Python runner's own pytest suite (wrapped
+in `spec/runner_python`), and the Python content checks. Set `DOJO_PYTHON` to
+use another interpreter that has pytest installed. If the venv is missing,
+those specs fail with a message saying how to create it; they are not
+skipped.
+
+The Python runner's tests can also be run directly:
+`cd runners/python && .venv/bin/python -m pytest tests`.
 
 ### Browser (system) specs
 
-`spec/system` drives a real headless Chrome through Capybara + Cuprite (Chrome
-DevTools Protocol, so no chromedriver or Selenium). They run as part of
-`bundle exec rspec`, or on their own:
+`spec/system` drives a real headless Chrome through Capybara + Cuprite. Cuprite
+uses the Chrome DevTools Protocol, so there is no chromedriver or Selenium.
+The specs run as part of `bundle exec rspec`, or on their own:
 
 ```sh
 bundle exec rspec spec/system
@@ -56,131 +71,165 @@ HEADFUL=1 bundle exec rspec spec/system   # watch the browser
 Linux. Set `BROWSER_PATH=/path/to/chrome` to use another binary.
 
 The specs are hermetic, so no runner is needed:
-
 - A scripted runner double decides pass or fail from the code typed in.
-  Code containing `solved` passes problems, and `WORDS.tally` passes warm-ups.
+  Problems pass when the code contains `solved`. Warm-ups pass with exactly
+  `WORDS.tally` (Ruby) or `Counter(WORDS)` (Python).
 - Jobs run inline.
-- The specs switch Action Cable to the in-process `async` adapter, so Turbo
-  Stream broadcasts really reach the open page. The specs check that pages
-  update without a reload.
-- The first run builds the Vite test bundle into `public/vite-test`.
+- Action Cable uses the in-process `async` adapter, so Turbo Stream
+  broadcasts really reach the open page. The specs assert that pages update
+  without a reload.
 
 ## How practice works
 
-- **Warm-ups** (70 reps, Sets A to G): your code runs after the shared data
-  (`content/ruby/warmups/data.rb`). The **value of your last expression** is
-  the answer, compared with `==` to the expected value. Reps with several
-  results say which array shape to return. For reps that expect an
-  exception, return its class (`(expr rescue $!.class)`).
-- **Problems** (9, four parts each): you see one part at a time. Run checks
-  parts 1..N with the problem's minitest file (`PART=N`). Part N+1 unlocks
-  when part N passes.
+- **Warm-ups** run your code after the language's shared data file. The
+  **value of your last expression** is the answer, compared with the expected
+  value.
+  - **Ruby** has 70 reps in Sets A to G. The data is
+    `content/ruby/warmups/data.rb`, and the comparison is `==`. For reps that
+    expect an exception, return its class (`(expr rescue $!.class)`).
+  - **Python** has 69 reps in Sets A to J: lists and slicing, dicts,
+    collections, sets, sorting, comprehensions and generators, strings and
+    parsing, dataclasses, itertools, and gotchas. The data is
+    `content/python/warmups/data.py`, and it is loaded fresh for every run,
+    so mutating it is safe.
+    - The comparison is `==` **plus the same numeric types**: `3` is not
+      `3.0` and `True` is not `1`, because `//` vs `/` and `round()` are
+      what the gotcha reps teach. Containers compare element by element, and
+      a `Counter` or `defaultdict` compares as a dict.
+    - End your answer with an expression, not an assignment.
+- **Problems** (10 per language, four parts each) show one part at a time.
+  Run checks parts 1..N with the problem's test file and `PART=N`: minitest
+  for Ruby, pytest for Python. Part N+1 unlocks when part N passes.
 - **Solution and interviewer notes** stay locked until you have submitted at
-  least once (enforced server-side too).
+  least once. The server enforces this too.
 - **Review ladder:** a full pass (all parts, for problems) moves an item up one
   rung: 1, 3, 7, 14, 30 days. A fail sends it back to the start (due tomorrow).
-  Today picks, per kind: what you started today and have not passed, then the
-  most overdue review, then the next unseen item. Unseen warm-ups rotate
-  across sets.
+- **Today** picks per language and per kind:
+  1. what you started today and have not passed;
+  2. then the most overdue review;
+  3. then the next unseen item. Unseen warm-ups rotate across sets.
+
+  Progress in one language never affects the other's picks.
+- **Catalog** is grouped by language, then kind, then category.
 
 ## Adding exercises
 
 Content is versioned under `content/<language>/` and loaded by
-`bin/rails dojo:import`. The import is an idempotent upsert by slug, and it
+`bin/rails dojo:import`. The import is an idempotent upsert by slug, which
 also runs from `db:seed` and on every container boot. It never deletes
-exercises, because that would delete your history.
+exercises, because that would delete your history. Slugs must be unique
+across languages, so Python slugs start with `python-`.
 
-**A warm-up rep:** `content/ruby/warmups/<set>-<category>/<rep>.yml`
+**A warm-up rep:** `content/<language>/warmups/<set>-<category>/<rep>.yml`
 
 ```yaml
-slug: warmup-a11            # unique, URL-safe
-rep: A11
+slug: python-warmup-a08     # unique across languages, URL-safe
+rep: A8
 set: A
-category: hashes            # new categories need a label under `categories:` in config/locales/en.yml
-position: 11                # catalog order
-title: "A11 · Invert a hash"
-prompt: "Invert `{ a: 1, b: 2 }`."
-returns: "Return the inverted hash."   # optional: exact shape to return
-setup: "h = { a: 1, b: 2 }"            # optional: extra prelude after data.rb
+category: lists-and-slicing # new categories need a label under categories.<language> in config/locales/en.yml
+position: 8                 # catalog order within the language
+title: "A8 · Rotate a list"
+prompt: "Rotate `NUMS` left by 2 with slices."
+returns: "Return the rotated list."   # optional: exact shape to return
+setup: "k = 2"                         # optional: extra prelude after the data file
 note: "Optional explanation, shown with the solution."
-expected: "{ 1 => :a, 2 => :b }"       # a Ruby expression
-answer: "{ a: 1, b: 2 }.invert"        # reference answer
+expected: "[8, 1, 9, 2, 5, 3]"         # an expression in the same language
+answer: "NUMS[k:] + NUMS[:k]"          # reference answer
 ```
 
-**A problem:** `content/ruby/problems/NN-slug/`
+For Python, `expected` can use `Counter`, `defaultdict`, `deque`,
+`OrderedDict`, `collections`, `dataclasses`, and `math` without importing
+them. Answers must do their own imports.
 
-| File | Purpose |
-|---|---|
-| `meta.yml` | `slug`, `title`, `category`, `position`, `code_path` (e.g. `work/10_foo.rb`), `test_path` (e.g. `tests/10_foo_test.rb`) |
-| `problem.md` | `# Title`, intro, `## Part 1 ...` to `## Part N ...`, then `## Interviewer notes ...` |
-| `test.rb` | minitest. Starts with `require_relative "test_helper"` and `load_target "10_foo"`, and later-part tests call `part n` |
-| `solution.rb` | reference solution (must pass every part) |
-| `starter.rb` | what the editor starts with |
+**A problem:** `content/<language>/problems/NN-slug/`
+
+| File | Ruby | Python |
+|---|---|---|
+| `meta.yml` | `slug`, `title`, `category`, `position`, `code_path` (`work/10_foo.rb`), `test_path` (`tests/10_foo_test.rb`) | same keys; `code_path: work/foo.py`, `test_path: tests/test_foo.py` |
+| `problem.md` | `# Title`, intro, `## Part 1 ...` … `## Part N ...`, `## Interviewer notes ...` | same |
+| test file | `test.rb`: minitest; `require_relative "test_helper"`, `load_target "10_foo"`, `part n` in later tests | `test.py`: pytest; `from dojo_helper import part` first (it puts `work/` on the path), then `from foo import Foo`; call `part(n)` in later tests |
+| solution | `solution.rb` (must pass every part) | `solution.py` |
+| starter | `starter.rb` | `starter.py` (must import cleanly and fail part 1) |
+
+The shared helpers are `content/ruby/problems/test_helper.rb` and
+`content/python/problems/dojo_helper.py`.
 
 `spec/content/reference_solutions_spec.rb` runs every reference answer and
-solution through the real runner harness. It also checks that every starter
-loads and fails part 1. Run `bundle exec rspec spec/content` after adding content.
+solution, in both languages, through that language's real runner harness. It
+also checks that every starter loads and fails part 1. Run
+`bundle exec rspec spec/content` after adding content.
 
-## Adding a language runner
+## Adding a language
 
 The web app never runs learner code. It posts to the runner at
 `RUNNER_<LANGUAGE>_URL` (see `config/runners.yml`), and every runner speaks the same API:
 
 ```
-POST /run   {"mode": "minitest"|"expression", "files": {"path.rb": "..."}, "entry": "tests/x_test.rb",
+POST /run   {"mode": "<test mode>"|"expression", "files": {"path": "..."}, "entry": "tests/<test file>",
              "env": {"PART": "2"}, "timeout_s": 5}
 200         {"status": "passed"|"failed"|"error"|"timeout", "stdout", "stderr", "duration_ms",
-             "tests": {"runs", "assertions", "failures", "errors", "skips"}, "failures": [{"name", "message"}]}
-GET /health {"status": "ok", "language": "ruby", "sandboxed": true}
+             "tests": {"runs", "assertions", "failures", "errors", "skips"}, "failures": [{"name", "message", "location"}]}
+GET /health {"status": "ok", "language": "<key>", "sandboxed": true}
 ```
 
-To add Python:
+Ruby's test mode is `minitest`. Python's is `pytest`, and Python reports
+`assertions: 0` because pytest does not count assertions.
 
-1. Create `runners/python/` with a server for that API (for example pytest
-   with a JSON report for test mode, and an evaluation of the last expression
-   for `expression` mode). Reuse the process model in
-   `runners/ruby/lib/dojo_runner/sandbox.rb`.
-2. Add a `runner-python` service to `compose.yaml` by copying `runner-ruby`'s
-   hardening block, and set `RUNNER_PYTHON_URL` on `web`.
-3. Add `python:` to `config/runners.yml`.
-4. If the file layout differs, add `Checks` payload builders, then add content
-   under `content/python/` with `language: python`.
+`runners/python` is the template for a new language:
+- a stdlib HTTP server;
+- a launcher that applies rlimits and then `exec`s the run;
+- a test-framework plugin that writes a JSON verdict;
+- an expression harness.
+
+To add a language:
+1. Add it to `app/models/language.rb` (extension, test mode, helper file
+   name) and to `config/locales/en.yml` (`languages:`, `categories:`).
+2. Create `runners/<language>/` serving the API above, with its own Dockerfile.
+3. Add a `runner-<language>` service to `compose.yaml`, copying the hardening
+   block. Then set `RUNNER_<LANGUAGE>_URL` on `web` and add the language to
+   `config/runners.yml`.
+4. Add a syntax mode to `LANGUAGES` in `app/frontend/controllers/editor_controller.js`.
+5. Add content under `content/<language>/`, plus a local runner for the
+   content spec in `spec/support`.
 
 ## Security model, and its limits
 
-Learner code runs only in `runner-ruby`, never in the Rails process. Each run:
-
+Learner code runs only in the runner containers, never in the Rails process.
+Both runners use the same process model. Each run:
 - gets a fresh temp dir on a size-capped tmpfs, deleted afterwards;
-- is spawned in its own **process group** with a scrubbed environment (only
-  `PART`, `PATH`, `HOME`, `TMPDIR`, `LANG`, and the result path);
-- has rlimits: CPU seconds, file size (1 MB), open files, no core dumps, and
-  on Linux also address space (`DOJO_MAX_MEMORY_MB`) and process count (`DOJO_MAX_PROCS`);
+- is spawned in its own **process group/session** with a scrubbed
+  environment: `PART`, `PATH`, `HOME`, `TMPDIR`, `LANG`, and the result path,
+  plus `PYTHONPATH`, `PYTHONHASHSEED`, and `PYTHONDONTWRITEBYTECODE` for
+  Python;
+- has rlimits: CPU seconds, file size (1 MB), open files, and no core dumps.
+  On Linux it also gets address space (`DOJO_MAX_MEMORY_MB`) and process
+  count (`DOJO_MAX_PROCS`);
 - is **SIGKILLed as a whole group** at the wall-clock timeout (default 5 s,
   max 10 s), which gives `status: "timeout"`;
 - has stdout and stderr capped at 64 KB each, with a truncation marker.
 
-The container adds:
-
-- a non-root user (uid 10001);
-- a `read_only: true` root FS with a noexec tmpfs at `/tmp`;
+Each container adds:
+- a non-root user (uid 10001 for Ruby, 10002 for Python);
+- a `read_only: true` root FS, with a noexec tmpfs at `/tmp`;
 - `cap_drop: [ALL]` and `no-new-privileges`;
 - `mem_limit` 512m, `cpus: 1`, and `pids_limit: 128`;
 - `init: true`, which reaps orphaned processes;
 - no published ports, and an `internal: true` network shared only with `web`,
-  so it has no internet access.
+  so there is no internet access.
 
 **Limits, read these:**
-
-- This is container isolation, not a VM: it shares the kernel of Docker's
-  Linux VM. That is fine for your own practice code. Do not use it to host
-  strangers' code.
-- All runs share one container and one uid. A program can signal other
-  in-flight runs. It can also escape its process group with `setsid` and
-  outlive the timeout, bounded by the CPU rlimit, `pids_limit`, and the memory
-  cap. It can even forge its own verdict by writing the result file, but that
-  only cheats yourself.
-- `RLIMIT_NPROC` counts every process of the runner uid, including Puma's
-  threads, so a fork bomb in one run can briefly make a concurrent run fail.
+- This is container isolation, not a VM. Runs share the kernel of Docker's
+  Linux VM. That is fine for your own practice code. Do not host strangers'
+  code with it.
+- Inside one runner container, all runs share one uid. A program can:
+  - signal other in-flight runs;
+  - escape its process group with `setsid` and outlive the timeout, bounded
+    by the CPU rlimit, `pids_limit`, and the memory cap;
+  - forge its own verdict by writing the result file or patching the test
+    framework. That only cheats yourself.
+- `RLIMIT_NPROC` counts every process of the runner uid, including the
+  server's threads. A fork bomb in one run can therefore briefly make a
+  concurrent run in the same language fail.
 - `bin/dev` (dev mode) has **none** of the container protections.
 - There are no passwords, by design. Anyone who can reach 127.0.0.1:3000 can
   sign in under any name. The port is bound to localhost only.
@@ -189,14 +238,17 @@ The container adds:
 
 ```
 app/
-  controllers/   sessions, home (Today), exercises, submissions, solutions
+  models/        Language (registry), Category (labels), Exercise, Part, Submission, Progress, ReviewSchedule, RunResult
+  controllers/   sessions, home (Today), practice_languages, exercises, submissions, solutions
   services/      SubmissionLauncher, SubmissionRun, ProgressRecorder, SubmissionBroadcaster,
-                 RunnerClient, Checks::{Warmup,Problem}, Content::{Importer,...}, MarkdownRenderer
+                 RunnerClient, Checks::{Warmup,Problem}, Content::{Importer,Library,...}, MarkdownRenderer
   queries/       TodaysPractice, WarmupRotation, Catalog
   facades/       ExercisePage
-  components/    ResultsPanel, Parts, SolutionGate, SubmissionHistory, ExerciseCard, StatusBadge
-  frontend/      Vite entrypoint, Tailwind, Stimulus (editor_controller.js mounts CodeMirror)
-content/ruby/    versioned exercises (converted from the practice kit)
-runners/ruby/    the sandboxed runner (Rack + Puma, no Rails)
-spec/            RSpec, including spec/runner_ruby and spec/content
+  components/    ResultsPanel, Parts, RunScope, SolutionGate, SubmissionHistory, ExerciseCard, LanguageToggle, StatusBadge
+  frontend/      Vite entrypoint, Tailwind, Stimulus (editor_controller.js mounts CodeMirror), stale-stream guard
+content/ruby/    Ruby exercises (converted from the practice kit)
+content/python/  Python exercises (problems ported from the kit; Python-specific warm-ups)
+runners/ruby/    Ruby runner (Rack + Puma, no Rails)
+runners/python/  Python runner (stdlib HTTP server + pytest), with its own pytest suite in tests/
+spec/            RSpec, including spec/runner_ruby, spec/runner_python, spec/content, spec/system
 ```

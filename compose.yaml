@@ -8,13 +8,14 @@ services:
       - "127.0.0.1:3000:3000" # localhost only
     environment:
       RUNNER_RUBY_URL: http://runner-ruby:9292
+      RUNNER_PYTHON_URL: http://runner-python:9292
       SOLID_QUEUE_IN_PUMA: "1"
-      # A future Python runner is one more service plus:
-      # RUNNER_PYTHON_URL: http://runner-python:9292
     volumes:
       - dojo_storage:/rails/storage # SQLite: app, Solid Queue, Solid Cable
     depends_on:
       runner-ruby:
+        condition: service_healthy
+      runner-python:
         condition: service_healthy
     networks: [default, sandbox]
     healthcheck:
@@ -46,6 +47,35 @@ services:
       DOJO_MAX_MEMORY_MB: "384"
     healthcheck:
       test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://127.0.0.1:9292/health')).is_a?(Net::HTTPSuccess)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+  # Same hardening as runner-ruby (see its comments), with its own uid.
+  runner-python:
+    build: ./runners/python
+    networks: [sandbox]
+    user: "10002:10002"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    init: true
+    environment:
+      # Lower than Ruby's: forked Python processes are ~10 MB each, and 32 of
+      # them stay under mem_limit. oom_score_adj (set per run) is the backstop.
+      DOJO_MAX_PROCS: "32"
+      DOJO_MAX_MEMORY_MB: "384"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(urllib.request.urlopen('http://127.0.0.1:9292/health', timeout=2).status != 200)"]
       interval: 5s
       timeout: 3s
       retries: 10

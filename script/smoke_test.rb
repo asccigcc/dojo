@@ -43,6 +43,19 @@ end
 class SmokeTest
   WARMUP = "/exercises/warmup-a01"
   PROBLEM = "/exercises/01-refill-tracker"
+  PY_WARMUP = "/exercises/python-warmup-c01"
+  PY_PROBLEM = "/exercises/python-01-refill-tracker"
+  PY_HOSTILE = {
+    "python: while True: pass times out" => [ "while True:\n    pass", ->(r) { r.include?("Timed out") } ],
+    "python: writing /app/x fails" => [ "open('/app/x', 'w').write('')", ->(r) { r.match?(/OSError|PermissionError|Read-only/) } ],
+    "python: outbound HTTP fails" => [ "import urllib.request\nurllib.request.urlopen('http://example.com', timeout=3).read()",
+                                       ->(r) { r.include?("Error") || r.include?("Timed out") } ],
+    "python: raw IP connect fails" => [ "import socket\nsocket.create_connection(('1.1.1.1', 80), timeout=3)",
+                                        ->(r) { r.include?("Error") || r.include?("Timed out") } ],
+    "python: os.fork loop is contained" => [ "import os\nwhile True:\n    os.fork()", ->(r) { SmokeTest.contained?(r) } ],
+    "python: huge print is truncated" => [ "print('x' * 5_000_000)\n1", ->(r) { r.include?("output truncated") } ],
+    "python: 2 GB allocation fails" => [ "bytearray(2 * 1024 ** 3)", ->(r) { r.include?("MemoryError") || r.include?("Error") } ]
+  }.freeze
 
   def initialize(base)
     @http = SmokeSession.new(base)
@@ -54,6 +67,7 @@ class SmokeTest
     problem_flow
     warmup_flow
     hostile_snippets
+    python_flows
     puts(@failures.zero? ? "ALL CHECKS PASSED" : "#{@failures} CHECK(S) FAILED")
     exit(@failures.zero? ? 0 : 1)
   end
@@ -94,7 +108,7 @@ class SmokeTest
       "loop {} times out" => [ "loop {}", ->(r) { r.include?("Timed out") } ],
       "File.write(\"/app/x\") fails" => [ "File.write(\"/app/x\", \"\")", ->(r) { r.include?("Error") && r.match?(/Errno::E(ROFS|ACCES)/) } ],
       "outbound HTTP fails" => [ "require \"net/http\"\nNet::HTTP.get(URI(\"http://example.com\"))", ->(r) { r.include?("Error") || r.include?("Timed out") } ],
-      "fork bomb is contained" => [ "fork while true", ->(r) { !r.include?("Passed") } ],
+      "fork bomb is contained" => [ "fork while true", ->(r) { SmokeTest.contained?(r) } ],
       "giant puts is truncated" => [ "puts \"x\" * 5_000_000\n1", ->(r) { r.include?("output truncated") } ]
     }.each do |name, (code, ok)|
       @http.get(WARMUP)
@@ -103,6 +117,29 @@ class SmokeTest
       puts "     #{summary(result)}"
     end
     check("web app still healthy after hostile runs", @http.get("/up").is_a?(Net::HTTPSuccess))
+  end
+
+  def python_flows
+    @http.get(PY_PROBLEM)
+    failed = run(PY_PROBLEM, "class RefillTracker:\n    pass\n")
+    check("python: failing submission reports Failed", failed.include?("Failed"), summary(failed))
+    passed = run(PY_PROBLEM, python_solution)
+    check("python: passing submission reports Passed", passed.include?("Passed"), summary(passed))
+    check("python: part 2 unlocks after part 1 passes", @http.get(PY_PROBLEM).body.include?("Part 2 of 4"))
+    @http.get(PY_WARMUP)
+    warmup = run(PY_WARMUP, "from collections import Counter\nCounter(WORDS).most_common(2)")
+    check("python: warm-up answer passes", warmup.include?("Passed"), summary(warmup))
+    python_hostile_snippets
+  end
+
+  def python_hostile_snippets
+    PY_HOSTILE.each do |name, (code, ok)|
+      @http.get(PY_WARMUP)
+      result = run(PY_WARMUP, code)
+      check(name, ok.call(result), summary(result))
+      puts "     #{summary(result)}"
+    end
+    check("web app still healthy after python hostile runs", @http.get("/up").is_a?(Net::HTTPSuccess))
   end
 
   # Submits code, then polls the page until the results panel shows a verdict.
@@ -117,6 +154,9 @@ class SmokeTest
     "still running after 30s"
   end
 
+  # The runner itself answered with a timeout or error verdict (it did not crash).
+  def self.contained?(panel) = panel.match?(/Timed out|Error/) && !panel.include?("could not be reached")
+
   def summary(panel)
     text = panel.gsub(/<[^>]+>/, " ").gsub(/\s+/, " ").sub(/\A Results /, "")
     text.length > 220 ? "#{text[0, 220]}..." : text
@@ -125,6 +165,8 @@ class SmokeTest
   def results_panel(html) = CGI.unescapeHTML(html[%r{<section id="results".*?</section>}m].to_s)
 
   def solution = File.read(File.expand_path("../content/ruby/problems/01-refill-tracker/solution.rb", __dir__))
+
+  def python_solution = File.read(File.expand_path("../content/python/problems/01-refill-tracker/solution.py", __dir__))
 end
 
 SmokeTest.new(ARGV.fetch(0, "http://127.0.0.1:3000")).call
