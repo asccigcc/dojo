@@ -4,6 +4,15 @@
 require "json"
 require "minitest"
 
+# Volunteer this run for the OOM killer before any learner code runs, so a
+# memory-hungry run (e.g. a fork bomb) is killed instead of the runner server.
+# Raising oom_score_adj needs no privileges; the file only exists on Linux.
+begin
+  File.write("/proc/self/oom_score_adj", "1000")
+rescue SystemCallError
+  nil
+end
+
 module DojoMinitest
   RESULT_PATH = ENV.delete("DOJO_RESULT_PATH").freeze
   MESSAGE_LIMIT = 2_000
