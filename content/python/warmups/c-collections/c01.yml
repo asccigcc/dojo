@@ -1,0 +1,13 @@
+---
+slug: python-warmup-c01
+rep: C1
+set: C
+category: collections
+position: 21
+title: C1 · Counter.most_common
+prompt: Count the words in `WORDS` with `Counter` and return the two most common `(word, count)` pairs.
+expected: '[("call", 3), ("sms", 2)]'
+answer: |-
+  from collections import Counter
+
+  Counter(WORDS).most_common(2)

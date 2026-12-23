@@ -1,0 +1,13 @@
+---
+slug: python-warmup-i04
+rep: I4
+set: I
+category: itertools
+position: 84
+title: I4 · Round-robin with cycle
+prompt: Who gets tasks 0 to 4 among `NURSES`? Use `itertools.cycle` and `islice`.
+expected: '["ana", "ben", "cy", "ana", "ben"]'
+answer: |-
+  from itertools import cycle, islice
+
+  list(islice(cycle(NURSES), 5))

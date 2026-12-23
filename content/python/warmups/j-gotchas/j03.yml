@@ -1,0 +1,15 @@
+---
+slug: python-warmup-j03
+rep: J3
+set: J
+category: gotchas
+position: 93
+title: J3 · The [[]] * 3 trap
+prompt: Build `rows = [[]] * 3`, then append `"x"` to `rows[0]` only.
+returns: Return `rows`.
+note: All three rows are ONE shared list. Use `[[] for _ in range(3)]`.
+expected: '[["x"], ["x"], ["x"]]'
+answer: |-
+  rows = [[]] * 3
+  rows[0].append("x")
+  rows

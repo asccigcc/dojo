@@ -1,0 +1,23 @@
+---
+slug: python-warmup-h02
+rep: H2
+set: H
+category: dataclasses
+position: 72
+title: H2 · Equality vs identity
+prompt: '`Rx` is given. Make two `Rx("rx1", 3)` instances: are they `==`? Are they the same object (`is`)?'
+returns: Return `[equal, same_object]`.
+note: "`@dataclass` generates `__eq__` from the fields; `is` still compares identity."
+setup: |-
+  from dataclasses import dataclass
+
+
+  @dataclass
+  class Rx:
+      id: str
+      left: int
+expected: "[True, False]"
+answer: |-
+  a = Rx("rx1", 3)
+  b = Rx("rx1", 3)
+  [a == b, a is b]

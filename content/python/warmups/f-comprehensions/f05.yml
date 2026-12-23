@@ -1,0 +1,11 @@
+---
+slug: python-warmup-f05
+rep: F5
+set: F
+category: comprehensions
+position: 55
+title: F5 · Generators with sum and any
+prompt: Total cents with a generator expression (no list built), and whether any fill belongs to `"dee"`.
+returns: Return `[total, any_dee]`.
+expected: "[5900, False]"
+answer: '[sum(f["cents"] for f in FILLS), any(f["patient"] == "dee" for f in FILLS)]'

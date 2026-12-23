@@ -1,0 +1,10 @@
+---
+slug: python-warmup-g01
+rep: G1
+set: G
+category: strings
+position: 61
+title: G1 · Split and strip
+prompt: Split `" 105 , m2 , sms "` by comma and strip each part.
+expected: '["105", "m2", "sms"]'
+answer: '[part.strip() for part in " 105 , m2 , sms ".split(",")]'

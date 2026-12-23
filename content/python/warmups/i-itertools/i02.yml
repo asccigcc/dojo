@@ -1,0 +1,11 @@
+---
+slug: python-warmup-i02
+rep: I2
+set: I
+category: itertools
+position: 82
+title: I2 · enumerate from 1
+prompt: Pair each nurse with a 1-based number using `enumerate(..., start=1)`.
+returns: Return a list of `(number, name)` tuples.
+expected: '[(1, "ana"), (2, "ben"), (3, "cy")]'
+answer: list(enumerate(NURSES, start=1))

@@ -1,0 +1,7 @@
+---
+slug: python-07-event-log
+title: Member Engagement Event Log
+category: parsing
+position: 7
+code_path: work/event_log.py
+test_path: tests/test_event_log.py

@@ -1,0 +1,10 @@
+---
+slug: python-warmup-f02
+rep: F2
+set: F
+category: comprehensions
+position: 52
+title: F2 · Squares of evens
+prompt: Squares of the even numbers in `NUMS`.
+expected: "[64, 4]"
+answer: "[n * n for n in NUMS if n % 2 == 0]"

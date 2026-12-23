@@ -1,0 +1,12 @@
+---
+slug: python-warmup-d06
+rep: D6
+set: D
+category: sets
+position: 36
+title: D6 · Symmetric difference and {}
+prompt: 'Compute `{1, 2, 3} ^ {3, 4}`. Then: what type is `{}`?'
+returns: Return `[symmetric_difference, type_of_empty_braces]`.
+note: "`{}` is an empty dict. An empty set is `set()`."
+expected: "[{1, 2, 4}, dict]"
+answer: "[{1, 2, 3} ^ {3, 4}, type({})]"

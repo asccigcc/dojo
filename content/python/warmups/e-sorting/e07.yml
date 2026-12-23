@@ -1,0 +1,15 @@
+---
+slug: python-warmup-e07
+rep: E7
+set: E
+category: sorting
+position: 47
+title: E7 · list.sort returns None
+prompt: Sort a copy of `NUMS` in place with `.sort()`, and keep what `.sort()` returned.
+returns: Return `[return_value, sorted_list]`.
+note: "`list.sort()` sorts in place and returns `None`; `sorted()` returns a new list."
+expected: "[None, [1, 2, 3, 5, 8, 9]]"
+answer: |-
+  nums = NUMS.copy()
+  result = nums.sort()
+  [result, nums]

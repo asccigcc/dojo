@@ -1,0 +1,14 @@
+---
+slug: python-warmup-c06
+rep: C6
+set: C
+category: collections
+position: 26
+title: C6 · Counter arithmetic
+prompt: Add `Counter("aab")` and `Counter("abc")`.
+returns: Return the result as a plain dict.
+expected: '{"a": 3, "b": 2, "c": 1}'
+answer: |-
+  from collections import Counter
+
+  dict(Counter("aab") + Counter("abc"))

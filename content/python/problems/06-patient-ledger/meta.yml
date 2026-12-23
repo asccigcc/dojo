@@ -1,0 +1,7 @@
+---
+slug: python-06-patient-ledger
+title: Patient Balance Ledger
+category: ledgers
+position: 6
+code_path: work/ledger.py
+test_path: tests/test_ledger.py

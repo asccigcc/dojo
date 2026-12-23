@@ -1,0 +1,7 @@
+---
+slug: python-05-appointment-scheduler
+title: Provider Appointment Scheduler
+category: scheduling
+position: 5
+code_path: work/scheduler.py
+test_path: tests/test_scheduler.py

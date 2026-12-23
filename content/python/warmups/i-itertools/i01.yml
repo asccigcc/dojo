@@ -1,0 +1,10 @@
+---
+slug: python-warmup-i01
+rep: I1
+set: I
+category: itertools
+position: 81
+title: I1 · zip into a dict
+prompt: Combine `["a", "b", "c"]` and `[1, 2, 3]` into a dict with `zip`.
+expected: '{"a": 1, "b": 2, "c": 3}'
+answer: dict(zip(["a", "b", "c"], [1, 2, 3]))

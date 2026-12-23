@@ -1,0 +1,14 @@
+---
+slug: python-warmup-b02
+rep: B2
+set: B
+category: dicts
+position: 12
+title: B2 · Totals with dict.get
+prompt: Total cents per patient using a plain dict and `dict.get(key, 0)`.
+expected: '{"ana": 2700, "ben": 2000, "cy": 1200}'
+answer: |-
+  totals = {}
+  for f in FILLS:
+      totals[f["patient"]] = totals.get(f["patient"], 0) + f["cents"]
+  totals

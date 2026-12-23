@@ -1,0 +1,21 @@
+---
+slug: python-warmup-h04
+rep: H4
+set: H
+category: dataclasses
+position: 74
+title: H4 · asdict
+prompt: '`Rx` is given. Turn `Rx("rx1", 3)` into a dict.'
+setup: |-
+  from dataclasses import dataclass
+
+
+  @dataclass
+  class Rx:
+      id: str
+      left: int
+expected: '{"id": "rx1", "left": 3}'
+answer: |-
+  from dataclasses import asdict
+
+  asdict(Rx("rx1", 3))

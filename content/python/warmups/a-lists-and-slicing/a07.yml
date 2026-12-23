@@ -1,0 +1,13 @@
+---
+slug: python-warmup-a07
+rep: A7
+set: A
+category: lists-and-slicing
+position: 7
+title: A7 · Slice assignment
+prompt: Replace indexes 1 to 3 of `[1, 2, 3, 4, 5]` with `["x"]` using slice assignment.
+expected: '[1, "x", 5]'
+answer: |-
+  xs = [1, 2, 3, 4, 5]
+  xs[1:4] = ["x"]
+  xs

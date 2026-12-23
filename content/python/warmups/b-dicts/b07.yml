@@ -1,0 +1,16 @@
+---
+slug: python-warmup-b07
+rep: B7
+set: B
+category: dicts
+position: 17
+title: B7 · Safe nested read
+prompt: Read the payer from `PLAN` for `"m1"`, then for `"m9"` (missing), without raising.
+returns: Return `[payer_m1, payer_m9]`.
+expected: '["Aetna", None]'
+answer: |-
+  def payer(member):
+      return PLAN.get(member, {}).get("coverage", {}).get("payer")
+
+
+  [payer("m1"), payer("m9")]

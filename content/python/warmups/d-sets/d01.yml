@@ -1,0 +1,13 @@
+---
+slug: python-warmup-d01
+rep: D1
+set: D
+category: sets
+position: 31
+title: D1 · Set from a list
+prompt: Make a set from `WORDS`. Is it equal to `{"call", "sms", "email"}`? What is its size?
+returns: Return `[is_equal, size]`.
+expected: "[True, 3]"
+answer: |-
+  words = set(WORDS)
+  [words == {"call", "sms", "email"}, len(words)]

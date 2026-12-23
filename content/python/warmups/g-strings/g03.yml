@@ -1,0 +1,16 @@
+---
+slug: python-warmup-g03
+rep: G3
+set: G
+category: strings
+position: 63
+title: G3 · Parse messy lines
+prompt: 'Parse `LINES` into `(ts, member, kind)` tuples, skipping bad lines: exactly 3 fields after stripping, and an all-digit timestamp.'
+expected: '[(100, "m1", "call"), (105, "m2", "sms"), (90, "m2", "call")]'
+answer: |-
+  parsed = []
+  for line in LINES:
+      fields = [field.strip() for field in line.split(",")]
+      if len(fields) == 3 and fields[0].isdigit():
+          parsed.append((int(fields[0]), fields[1], fields[2]))
+  parsed

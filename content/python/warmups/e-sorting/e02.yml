@@ -1,0 +1,10 @@
+---
+slug: python-warmup-e02
+rep: E2
+set: E
+category: sorting
+position: 42
+title: E2 · Key tuple for ties
+prompt: Fill ids sorted by day, ties by id.
+expected: '["rx2", "rx4", "rx1", "rx5", "rx3"]'
+answer: '[f["id"] for f in sorted(FILLS, key=lambda f: (f["day"], f["id"]))]'

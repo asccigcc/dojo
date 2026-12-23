@@ -1,0 +1,14 @@
+---
+slug: python-warmup-i07
+rep: I7
+set: I
+category: itertools
+position: 87
+title: I7 · Chunks with batched
+prompt: Split `NUMS` into chunks of 2 with `itertools.batched` (Python 3.12+).
+returns: Return a list of tuples.
+expected: "[(5, 3), (8, 1), (9, 2)]"
+answer: |-
+  from itertools import batched
+
+  list(batched(NUMS, 2))

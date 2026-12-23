@@ -1,0 +1,26 @@
+---
+slug: python-warmup-h03
+rep: H3
+set: H
+category: dataclasses
+position: 73
+title: H3 · Frozen dataclass
+prompt: 'Define a frozen dataclass `Pt` with `name: str`. Copy `Pt("a")` with a new name using `dataclasses.replace`, then try to assign `name` and capture the exception class.'
+returns: Return `[copy_name, exception_class]`.
+expected: '["b", dataclasses.FrozenInstanceError]'
+answer: |-
+  from dataclasses import FrozenInstanceError, dataclass, replace
+
+
+  @dataclass(frozen=True)
+  class Pt:
+      name: str
+
+
+  pt = Pt("a")
+  try:
+      pt.name = "b"
+      raised = None
+  except FrozenInstanceError as error:
+      raised = type(error)
+  [replace(pt, name="b").name, raised]

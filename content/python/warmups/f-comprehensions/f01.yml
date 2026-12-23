@@ -1,0 +1,10 @@
+---
+slug: python-warmup-f01
+rep: F1
+set: F
+category: comprehensions
+position: 51
+title: F1 · Filter and map in one
+prompt: Ids of metformin fills after day 3, in one list comprehension.
+expected: '["rx1", "rx5"]'
+answer: '[f["id"] for f in FILLS if f["drug"] == "metformin" and f["day"] > 3]'

@@ -1,0 +1,23 @@
+---
+slug: python-warmup-h01
+rep: H1
+set: H
+category: dataclasses
+position: 71
+title: H1 · A mutable dataclass
+prompt: 'Define a `@dataclass` `Rx` with `id: str` and `left: int`, create `Rx("rx1", 3)`, and subtract 1 from `left`.'
+returns: Return the new `left`.
+expected: '2'
+answer: |-
+  from dataclasses import dataclass
+
+
+  @dataclass
+  class Rx:
+      id: str
+      left: int
+
+
+  rx = Rx("rx1", 3)
+  rx.left -= 1
+  rx.left

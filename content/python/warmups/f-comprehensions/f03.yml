@@ -1,0 +1,10 @@
+---
+slug: python-warmup-f03
+rep: F3
+set: F
+category: comprehensions
+position: 53
+title: F3 · Flatten
+prompt: Flatten `MATRIX` with a nested comprehension.
+expected: "[1, 2, 3, 4, 5, 6]"
+answer: "[x for row in MATRIX for x in row]"

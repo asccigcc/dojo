@@ -1,0 +1,11 @@
+---
+slug: python-warmup-f04
+rep: F4
+set: F
+category: comprehensions
+position: 54
+title: F4 · Transpose
+prompt: Transpose `MATRIX` (columns become rows) using `zip(*...)`.
+returns: Return a list of lists.
+expected: "[[1, 4], [2, 5], [3, 6]]"
+answer: "[list(column) for column in zip(*MATRIX)]"

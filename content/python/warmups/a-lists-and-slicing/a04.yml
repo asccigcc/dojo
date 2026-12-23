@@ -1,0 +1,15 @@
+---
+slug: python-warmup-a04
+rep: A4
+set: A
+category: lists-and-slicing
+position: 4
+title: A4 · Sorted insert with bisect
+prompt: Insert 3 into `[1, 2, 4]` so it stays sorted, using `bisect.insort`.
+expected: "[1, 2, 3, 4]"
+answer: |-
+  import bisect
+
+  xs = [1, 2, 4]
+  bisect.insort(xs, 3)
+  xs

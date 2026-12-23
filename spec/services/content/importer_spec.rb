@@ -10,6 +10,14 @@ RSpec.describe Content::Importer do
     expect(Part.count).to eq(Exercise.problem.sum(:parts_count))
   end
 
+  it "loads all 10 Python problems with their parts and all 69 Python warm-up reps" do
+    expect(import).to include("python" => { problems: 10, warmups: 69 })
+    expect(Exercise.in_language("python").problem.sum(:parts_count)).to eq(40)
+    expect(Exercise.find_by!(slug: "python-01-refill-tracker")).to have_attributes(
+      language: "python", code_path: "work/refill_tracker.py", test_path: "tests/test_refill_tracker.py")
+    expect(Exercise.find_by!(slug: "python-warmup-a01").prelude_code).to include("NUMS = [5, 3, 8, 1, 9, 2]")
+  end
+
   it "is idempotent" do
     described_class.new.call
 
@@ -54,8 +62,11 @@ RSpec.describe Content::Importer do
   it "rotates categories in catalog order" do
     import
 
-    expect(Exercise.warmup.in_catalog_order.distinct.pluck(:category)).to eq(
+    expect(Exercise.in_language("ruby").warmup.in_catalog_order.distinct.pluck(:category)).to eq(
       %w[hashes sorting enumerables strings structs-and-patterns sets lists-and-hashes]
+    )
+    expect(Exercise.in_language("python").warmup.in_catalog_order.distinct.pluck(:category)).to eq(
+      %w[lists-and-slicing dicts collections sets sorting comprehensions strings dataclasses itertools gotchas]
     )
   end
 end

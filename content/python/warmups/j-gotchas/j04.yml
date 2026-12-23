@@ -1,0 +1,17 @@
+---
+slug: python-warmup-j04
+rep: J4
+set: J
+category: gotchas
+position: 94
+title: J4 · is vs ==
+prompt: With `a = [1, 2]`, `b = [1, 2]`, `c = a` and `x = None`, compute `a == b`, `a is b`, `c is a`, and `x is None`.
+returns: Return the four booleans as a list.
+note: "`==` compares values, `is` compares identity. Test `None` with `is`."
+expected: "[True, False, True, True]"
+answer: |-
+  a = [1, 2]
+  b = [1, 2]
+  c = a
+  x = None
+  [a == b, a is b, c is a, x is None]

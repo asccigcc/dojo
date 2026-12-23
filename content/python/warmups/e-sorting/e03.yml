@@ -1,0 +1,10 @@
+---
+slug: python-warmup-e03
+rep: E3
+set: E
+category: sorting
+position: 43
+title: E3 · Mixed directions
+prompt: Fill ids by day DESCENDING, ties by id ASCENDING, in one sort (negate the number).
+expected: '["rx3", "rx5", "rx1", "rx2", "rx4"]'
+answer: '[f["id"] for f in sorted(FILLS, key=lambda f: (-f["day"], f["id"]))]'

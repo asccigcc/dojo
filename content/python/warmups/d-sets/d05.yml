@@ -1,0 +1,11 @@
+---
+slug: python-warmup-d05
+rep: D5
+set: D
+category: sets
+position: 35
+title: D5 · Dedupe, keep order
+prompt: Remove duplicates from `WORDS` keeping first-seen order (a plain `set` loses order; use `dict.fromkeys` or a seen set).
+returns: Return a list.
+expected: '["call", "sms", "email"]'
+answer: list(dict.fromkeys(WORDS))

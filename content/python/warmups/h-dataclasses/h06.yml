@@ -1,0 +1,20 @@
+---
+slug: python-warmup-h06
+rep: H6
+set: H
+category: dataclasses
+position: 76
+title: H6 · Sort dataclasses by a field
+prompt: '`Rx` is given. From `[Rx("rx2", 1), Rx("rx1", 3), Rx("rx3", 2)]`, return the ids ordered by `left`, highest first.'
+setup: |-
+  from dataclasses import dataclass
+
+
+  @dataclass
+  class Rx:
+      id: str
+      left: int
+expected: '["rx1", "rx3", "rx2"]'
+answer: |-
+  rxs = [Rx("rx2", 1), Rx("rx1", 3), Rx("rx3", 2)]
+  [rx.id for rx in sorted(rxs, key=lambda rx: rx.left, reverse=True)]

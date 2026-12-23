@@ -1,0 +1,11 @@
+---
+slug: python-warmup-b05
+rep: B5
+set: B
+category: dicts
+position: 15
+title: B5 · Filter a dict
+prompt: Only the patients in `totals` with more than 1500 cents.
+setup: 'totals = {"ana": 2700, "ben": 2000, "cy": 1200}'
+expected: '{"ana": 2700, "ben": 2000}'
+answer: "{patient: cents for patient, cents in totals.items() if cents > 1500}"

@@ -1,0 +1,19 @@
+---
+slug: python-warmup-g02
+rep: G2
+set: G
+category: strings
+position: 62
+title: G2 · int() with try/except
+prompt: Write `to_int(text)` that returns an int, or `None` for bad input instead of raising.
+returns: Return `[to_int("abc"), to_int("105")]`.
+expected: "[None, 105]"
+answer: |-
+  def to_int(text):
+      try:
+          return int(text)
+      except ValueError:
+          return None
+
+
+  [to_int("abc"), to_int("105")]

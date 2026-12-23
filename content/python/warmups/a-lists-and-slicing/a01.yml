@@ -1,0 +1,11 @@
+---
+slug: python-warmup-a01
+rep: A1
+set: A
+category: lists-and-slicing
+position: 1
+title: 'A1 · Slices: first two, last two, every other'
+prompt: From `NUMS`, get the first two, the last two, and every other element starting at index 0.
+returns: Return `[first_two, last_two, every_other]`.
+expected: "[[5, 3], [9, 2], [5, 8, 9]]"
+answer: "[NUMS[:2], NUMS[-2:], NUMS[::2]]"

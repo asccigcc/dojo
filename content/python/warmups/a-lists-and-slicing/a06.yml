@@ -1,0 +1,13 @@
+---
+slug: python-warmup-a06
+rep: A6
+set: A
+category: lists-and-slicing
+position: 6
+title: A6 · A 3×3 grid done right
+prompt: Build a 3×3 grid of zeros where each row is its own list, then set row 1, column 2 to 7.
+expected: "[[0, 0, 0], [0, 0, 7], [0, 0, 0]]"
+answer: |-
+  grid = [[0] * 3 for _ in range(3)]
+  grid[1][2] = 7
+  grid

@@ -1,0 +1,13 @@
+---
+slug: python-warmup-g06
+rep: G6
+set: G
+category: strings
+position: 66
+title: G6 · Digits with re.sub
+prompt: The last 10 digits of `"1-501-555-0100"`.
+expected: '"5015550100"'
+answer: |-
+  import re
+
+  re.sub(r"\D", "", "1-501-555-0100")[-10:]

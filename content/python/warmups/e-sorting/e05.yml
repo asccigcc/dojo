@@ -1,0 +1,12 @@
+---
+slug: python-warmup-e05
+rep: E5
+set: E
+category: sorting
+position: 45
+title: E5 · min with a key and a tie
+prompt: 'The id of the fill with the smallest day. Two fills share day 2: which one wins, and why?'
+returns: Return the id.
+note: "`min` returns the first minimum it sees, so `rx2` (earlier in the list) beats `rx4`."
+expected: '"rx2"'
+answer: 'min(FILLS, key=lambda f: f["day"])["id"]'

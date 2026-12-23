@@ -1,0 +1,10 @@
+---
+slug: python-warmup-e06
+rep: E6
+set: E
+category: sorting
+position: 46
+title: E6 · Length, then alphabet
+prompt: Sort `["bb", "a", "ccc", "ab"]` by length, then alphabetically.
+expected: '["a", "ab", "bb", "ccc"]'
+answer: 'sorted(["bb", "a", "ccc", "ab"], key=lambda s: (len(s), s))'

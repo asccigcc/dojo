@@ -1,0 +1,14 @@
+---
+slug: python-warmup-d04
+rep: D4
+set: D
+category: sets
+position: 34
+title: D4 · Difference and subset
+prompt: 'All patients NOT on lisinopril (one operator). Then: are the lisinopril patients a subset of all patients?'
+returns: Return `[not_on_lisinopril, is_subset]`.
+expected: '[{"ana", "cy"}, True]'
+answer: |-
+  patients = {f["patient"] for f in FILLS}
+  lisinopril = {f["patient"] for f in FILLS if f["drug"] == "lisinopril"}
+  [patients - lisinopril, lisinopril <= patients]

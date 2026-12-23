@@ -1,0 +1,14 @@
+---
+slug: python-warmup-f07
+rep: F7
+set: F
+category: comprehensions
+position: 57
+title: F7 · Generators are single-use
+prompt: Make `gen = (n for n in NUMS if n > 4)`, then consume it twice.
+returns: Return `[list(gen), list(gen)]`.
+note: A generator is exhausted after one pass. Make a list if you need to iterate twice.
+expected: "[[5, 8, 9], []]"
+answer: |-
+  gen = (n for n in NUMS if n > 4)
+  [list(gen), list(gen)]

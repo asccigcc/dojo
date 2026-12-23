@@ -1,0 +1,18 @@
+---
+slug: python-warmup-d02
+rep: D2
+set: D
+category: sets
+position: 32
+title: D2 · First repeat with a seen set
+prompt: Find the first number in `SEQ` that appears for the second time, in one pass with a `seen` set.
+expected: '1'
+answer: |-
+  seen = set()
+  first_repeat = None
+  for n in SEQ:
+      if n in seen:
+          first_repeat = n
+          break
+      seen.add(n)
+  first_repeat

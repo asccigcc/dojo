@@ -1,0 +1,13 @@
+---
+slug: python-warmup-i05
+rep: I5
+set: I
+category: itertools
+position: 85
+title: I5 · Running total
+prompt: Running total of `NUMS` with `itertools.accumulate`.
+expected: "[5, 8, 16, 17, 26, 28]"
+answer: |-
+  from itertools import accumulate
+
+  list(accumulate(NUMS))

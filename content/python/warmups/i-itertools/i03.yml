@@ -1,0 +1,13 @@
+---
+slug: python-warmup-i03
+rep: I3
+set: I
+category: itertools
+position: 83
+title: I3 · pairwise differences
+prompt: Differences between neighbors in `TIMES`, using `itertools.pairwise`.
+expected: "[10, 5, 5, 290]"
+answer: |-
+  from itertools import pairwise
+
+  [b - a for a, b in pairwise(TIMES)]

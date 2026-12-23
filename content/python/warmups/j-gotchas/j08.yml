@@ -1,0 +1,14 @@
+---
+slug: python-warmup-j08
+rep: J8
+set: J
+category: gotchas
+position: 98
+title: J8 · Float equality
+prompt: Is `0.1 + 0.2 == 0.3`? And with `math.isclose`?
+returns: Return `[plain_equality, isclose]`.
+expected: "[False, True]"
+answer: |-
+  import math
+
+  [0.1 + 0.2 == 0.3, math.isclose(0.1 + 0.2, 0.3)]

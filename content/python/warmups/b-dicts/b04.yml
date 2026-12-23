@@ -1,0 +1,19 @@
+---
+slug: python-warmup-b04
+rep: B4
+set: B
+category: dicts
+position: 14
+title: B4 · [] vs get
+prompt: '`totals` is given. Predict, then compute: (a) `totals.get("dee")`, (b) `totals.get("dee", 0)`, (c) what `totals["dee"]` raises.'
+returns: Return `[a, b, exception_class]`. Catch the exception with `try`/`except` and use `type(error)`.
+note: Use `d[key]` when a missing key is a bug (it fails loudly) and `d.get(key, default)` when missing is normal.
+setup: 'totals = {"ana": 2700, "ben": 2000, "cy": 1200}'
+expected: "[None, 0, KeyError]"
+answer: |-
+  try:
+      totals["dee"]
+      raised = None
+  except KeyError as error:
+      raised = type(error)
+  [totals.get("dee"), totals.get("dee", 0), raised]

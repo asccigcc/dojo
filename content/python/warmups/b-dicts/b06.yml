@@ -1,0 +1,10 @@
+---
+slug: python-warmup-b06
+rep: B6
+set: B
+category: dicts
+position: 16
+title: B6 · Merge with |
+prompt: 'Merge `{"a": 1, "b": 2}` with `{"b": 3, "c": 4}` so the right side wins, using the `|` operator.'
+expected: '{"a": 1, "b": 3, "c": 4}'
+answer: '{"a": 1, "b": 2} | {"b": 3, "c": 4}'

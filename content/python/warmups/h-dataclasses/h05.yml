@@ -1,0 +1,25 @@
+---
+slug: python-warmup-h05
+rep: H5
+set: H
+category: dataclasses
+position: 75
+title: H5 · default_factory
+prompt: 'Define `Team` with `name: str` and `members: list[str]` defaulting to an empty list (`field(default_factory=list)`). Add `"ana"` to one new team and show a second new team is still empty.'
+returns: Return `[first.members, second.members]`.
+note: 'A plain `members: list = []` is rejected by `@dataclass` for exactly this reason: one list would be shared.'
+expected: '[["ana"], []]'
+answer: |-
+  from dataclasses import dataclass, field
+
+
+  @dataclass
+  class Team:
+      name: str
+      members: list[str] = field(default_factory=list)
+
+
+  first = Team("a")
+  second = Team("b")
+  first.members.append("ana")
+  [first.members, second.members]

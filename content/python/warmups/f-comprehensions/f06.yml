@@ -1,0 +1,18 @@
+---
+slug: python-warmup-f06
+rep: F6
+set: F
+category: comprehensions
+position: 56
+title: F6 · A generator function
+prompt: Write a generator function `countdown(n)` that yields `n` down to 1.
+returns: Return `list(countdown(3))`.
+expected: "[3, 2, 1]"
+answer: |-
+  def countdown(n):
+      while n > 0:
+          yield n
+          n -= 1
+
+
+  list(countdown(3))

@@ -1,0 +1,18 @@
+---
+slug: python-warmup-j02
+rep: J2
+set: J
+category: gotchas
+position: 92
+title: J2 · Shallow vs deep copy
+prompt: Make a shallow copy and a deep copy of `MATRIX`, then set `MATRIX[0][0] = 99`.
+returns: Return `[shallow[0][0], deep[0][0]]`.
+note: A shallow copy is a new outer list holding the SAME inner lists.
+expected: "[99, 1]"
+answer: |-
+  import copy
+
+  shallow = copy.copy(MATRIX)
+  deep = copy.deepcopy(MATRIX)
+  MATRIX[0][0] = 99
+  [shallow[0][0], deep[0][0]]

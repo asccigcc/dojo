@@ -1,0 +1,14 @@
+---
+slug: python-warmup-b03
+rep: B3
+set: B
+category: dicts
+position: 13
+title: B3 · Group with setdefault
+prompt: Patient → list of their fill ids, using `setdefault`.
+expected: '{"ana": ["rx1", "rx3"], "ben": ["rx2", "rx5"], "cy": ["rx4"]}'
+answer: |-
+  by_patient = {}
+  for f in FILLS:
+      by_patient.setdefault(f["patient"], []).append(f["id"])
+  by_patient

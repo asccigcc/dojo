@@ -1,0 +1,14 @@
+---
+slug: python-warmup-a03
+rep: A3
+set: A
+category: lists-and-slicing
+position: 3
+title: A3 · pop an index
+prompt: Copy `NUMS`, remove the element at index 2 with `pop`, and return what came out and what is left.
+returns: Return `[removed, rest]`.
+expected: "[8, [5, 3, 1, 9, 2]]"
+answer: |-
+  nums = NUMS.copy()
+  removed = nums.pop(2)
+  [removed, nums]

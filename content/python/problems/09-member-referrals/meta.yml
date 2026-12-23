@@ -1,0 +1,7 @@
+---
+slug: python-09-member-referrals
+title: Member Referral Network
+category: membership
+position: 9
+code_path: work/referrals.py
+test_path: tests/test_referrals.py

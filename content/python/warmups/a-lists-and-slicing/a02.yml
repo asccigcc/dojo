@@ -1,0 +1,11 @@
+---
+slug: python-warmup-a02
+rep: A2
+set: A
+category: lists-and-slicing
+position: 2
+title: A2 · Reverse with a slice
+prompt: Reverse `NUMS` with a slice (no method call), and show that `NUMS` itself did not change.
+returns: Return `[reversed_copy, NUMS]`.
+expected: "[[2, 9, 1, 8, 3, 5], [5, 3, 8, 1, 9, 2]]"
+answer: "[NUMS[::-1], NUMS]"

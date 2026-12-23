@@ -1,0 +1,16 @@
+---
+slug: python-warmup-c02
+rep: C2
+set: C
+category: collections
+position: 22
+title: C2 · defaultdict(list)
+prompt: Drug → list of patients using `defaultdict(list)`; return it as a plain dict.
+expected: '{"metformin": ["ana", "cy", "ben"], "lisinopril": ["ben"], "atorvastatin": ["ana"]}'
+answer: |-
+  from collections import defaultdict
+
+  by_drug = defaultdict(list)
+  for f in FILLS:
+      by_drug[f["drug"]].append(f["patient"])
+  dict(by_drug)

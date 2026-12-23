@@ -1,0 +1,13 @@
+---
+slug: python-warmup-e04
+rep: E4
+set: E
+category: sorting
+position: 44
+title: E4 · Counts desc, words asc
+prompt: Word counts from `WORDS` sorted by count descending, then word ascending, as `(word, count)` pairs.
+expected: '[("call", 3), ("sms", 2), ("email", 1)]'
+answer: |-
+  from collections import Counter
+
+  sorted(Counter(WORDS).items(), key=lambda kv: (-kv[1], kv[0]))

@@ -1,0 +1,7 @@
+---
+slug: python-02-kv-store-transactions
+title: Member Attribute Store with Transactions
+category: transactions
+position: 2
+code_path: work/kv_store.py
+test_path: tests/test_kv_store.py

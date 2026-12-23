@@ -1,0 +1,17 @@
+---
+slug: python-warmup-c07
+rep: C7
+set: C
+category: collections
+position: 27
+title: C7 · Nested counts
+prompt: 'Patient → (drug → count): a `defaultdict` whose default is a `Counter`.'
+returns: Return plain nested dicts.
+expected: '{"ana": {"metformin": 1, "atorvastatin": 1}, "ben": {"lisinopril": 1, "metformin": 1}, "cy": {"metformin": 1}}'
+answer: |-
+  from collections import Counter, defaultdict
+
+  nested = defaultdict(Counter)
+  for f in FILLS:
+      nested[f["patient"]][f["drug"]] += 1
+  {patient: dict(counts) for patient, counts in nested.items()}

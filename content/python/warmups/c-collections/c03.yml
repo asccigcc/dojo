@@ -1,0 +1,17 @@
+---
+slug: python-warmup-c03
+rep: C3
+set: C
+category: collections
+position: 23
+title: C3 · Queue with deque
+prompt: Start a `deque` with `[1, 2]`, append 3 at the back, then take one from the front.
+returns: Return `[taken, list(queue)]`.
+expected: "[1, [2, 3]]"
+answer: |-
+  from collections import deque
+
+  queue = deque([1, 2])
+  queue.append(3)
+  taken = queue.popleft()
+  [taken, list(queue)]

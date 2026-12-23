@@ -1,0 +1,17 @@
+---
+slug: python-warmup-c04
+rep: C4
+set: C
+category: collections
+position: 24
+title: C4 · Bounded deque
+prompt: Keep only the last 3 values of `NUMS` with `deque(maxlen=3)`, appending them one by one.
+returns: Return them as a list.
+expected: "[1, 9, 2]"
+answer: |-
+  from collections import deque
+
+  last = deque(maxlen=3)
+  for n in NUMS:
+      last.append(n)
+  list(last)

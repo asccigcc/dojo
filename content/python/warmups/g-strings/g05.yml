@@ -1,0 +1,10 @@
+---
+slug: python-warmup-g05
+rep: G5
+set: G
+category: strings
+position: 65
+title: G5 · Normalize a name
+prompt: 'Normalize `"Mary O''Neil "`: lowercase, letters only.'
+expected: '"maryoneil"'
+answer: '"".join(ch for ch in "Mary O''Neil ".lower() if ch.isalpha())'

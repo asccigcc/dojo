@@ -1,0 +1,15 @@
+---
+slug: python-warmup-d03
+rep: D3
+set: D
+category: sets
+position: 33
+title: D3 · Intersection
+prompt: Patients on metformin AND on lisinopril, with one operator.
+expected: '{"ben"}'
+answer: |-
+  def on(drug):
+      return {f["patient"] for f in FILLS if f["drug"] == drug}
+
+
+  on("metformin") & on("lisinopril")

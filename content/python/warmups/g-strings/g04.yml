@@ -1,0 +1,11 @@
+---
+slug: python-warmup-g04
+rep: G4
+set: G
+category: strings
+position: 64
+title: G4 · f-string formats
+prompt: Format 1234 cents as dollars with two decimals, and pad 42 to 5 digits, both with f-strings.
+returns: Return `[dollars, padded]`.
+expected: '["$12.34", "00042"]'
+answer: '[f"${1234 / 100:.2f}", f"{42:05d}"]'

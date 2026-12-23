@@ -1,0 +1,16 @@
+---
+slug: python-warmup-a05
+rep: A5
+set: A
+category: lists-and-slicing
+position: 5
+title: A5 · Remove all vs remove first
+prompt: From `[1, 2, 1, 3]`, remove ALL the 1s with a comprehension. Then, from a fresh copy, remove only the FIRST 1 with `list.remove`.
+returns: Return `[without_all_ones, without_first_one]`.
+expected: "[[2, 3], [2, 1, 3]]"
+answer: |-
+  xs = [1, 2, 1, 3]
+  all_gone = [x for x in xs if x != 1]
+  first_gone = xs.copy()
+  first_gone.remove(1)
+  [all_gone, first_gone]

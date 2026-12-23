@@ -1,0 +1,20 @@
+---
+slug: python-warmup-j01
+rep: J1
+set: J
+category: gotchas
+position: 91
+title: J1 · Mutable default argument
+prompt: Define `add_item(item, bucket=[])` that appends `item` to `bucket` and returns it. Call it with `"a"`, then with `"b"`, both without a bucket.
+returns: Return `[first_result, second_result]`.
+note: The default list is created ONCE, when the function is defined, and shared by every call. Use `bucket=None` and create the list inside.
+expected: '[["a", "b"], ["a", "b"]]'
+answer: |-
+  def add_item(item, bucket=[]):
+      bucket.append(item)
+      return bucket
+
+
+  first = add_item("a")
+  second = add_item("b")
+  [first, second]

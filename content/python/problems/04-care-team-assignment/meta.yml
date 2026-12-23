@@ -1,0 +1,7 @@
+---
+slug: python-04-care-team-assignment
+title: Care Team Task Assignment
+category: queues
+position: 4
+code_path: work/care_team.py
+test_path: tests/test_care_team.py

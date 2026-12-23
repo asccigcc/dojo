@@ -1,0 +1,16 @@
+---
+slug: python-warmup-c05
+rep: C5
+set: C
+category: collections
+position: 25
+title: C5 · Stack with a list
+prompt: 'Use a list as a stack: push 1, 2, 3, then pop.'
+returns: Return `[popped, stack, top]`.
+expected: "[3, [1, 2], 2]"
+answer: |-
+  stack = []
+  for n in (1, 2, 3):
+      stack.append(n)
+  popped = stack.pop()
+  [popped, stack, stack[-1]]

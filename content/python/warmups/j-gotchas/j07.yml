@@ -1,0 +1,14 @@
+---
+slug: python-warmup-j07
+rep: J7
+set: J
+category: gotchas
+position: 97
+title: J7 · Late-binding closures
+prompt: 'Build `fns = [lambda: i for i in range(3)]` and call each one.'
+returns: Return `[f() for f in fns]`.
+note: 'Closures look up `i` when CALLED, after the loop finished. Bind it now with `lambda i=i: i`.'
+expected: "[2, 2, 2]"
+answer: |-
+  fns = [lambda: i for i in range(3)]
+  [f() for f in fns]

@@ -1,0 +1,15 @@
+---
+slug: python-warmup-i06
+rep: I6
+set: I
+category: itertools
+position: 86
+title: I6 · groupby runs
+prompt: Group consecutive equal letters in `"aaabccdd"` with `groupby`.
+returns: Return `(letter, run_length)` tuples.
+note: "`groupby` only groups ADJACENT equal items. Sort first if you want all equal items together."
+expected: '[("a", 3), ("b", 1), ("c", 2), ("d", 2)]'
+answer: |-
+  from itertools import groupby
+
+  [(letter, len(list(run))) for letter, run in groupby("aaabccdd")]

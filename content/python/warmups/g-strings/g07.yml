@@ -1,0 +1,11 @@
+---
+slug: python-warmup-g07
+rep: G7
+set: G
+category: strings
+position: 67
+title: G7 · join, capitalize, title
+prompt: Join `NURSES` with `", "`, capitalize `"metformin"`, and title-case `"care team"`.
+returns: Return `[joined, capitalized, titled]`.
+expected: '["ana, ben, cy", "Metformin", "Care Team"]'
+answer: '[", ".join(NURSES), "metformin".capitalize(), "care team".title()]'

@@ -1,15 +1,13 @@
 require "rails_helper"
 
 # Proves every imported reference answer passes the check a learner's code
-# would get, using the real runner harness.
+# would get, using the real runner harness for that exercise's language.
 RSpec.describe "Imported content checks" do
   before(:all) { Content::Importer.new.call }
   after(:all) { Exercise.delete_all }
 
-  let(:runner) { LocalRunner.new }
-
   def check(exercise, code, part: exercise.parts_count)
-    runner.run(Checks.payload_for(exercise, code, part:))
+    LocalRunners.for(exercise.language).run(Checks.payload_for(exercise, code, part:))
   end
 
   Content::Importer.new.warmup_sources.each do |source|

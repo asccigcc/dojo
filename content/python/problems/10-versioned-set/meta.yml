@@ -1,0 +1,7 @@
+---
+slug: python-10-versioned-set
+title: Versioned Set
+category: versioning
+position: 10
+code_path: work/versioned_set.py
+test_path: tests/test_versioned_set.py
