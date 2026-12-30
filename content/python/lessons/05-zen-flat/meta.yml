@@ -1,0 +1,12 @@
+---
+slug: python-lesson-05-zen-flat
+title: "05 · PEP 20: flat is better than nested"
+category: style
+position: 5
+practice:
+  ruff: [SIM102, SIM103]
+  ast: ["max_nesting:2"]
+  explain:
+    SIM102: "Combine nested `if`s into one condition, or return early."
+    SIM103: "Return the condition itself instead of `if cond: return True else: return False`."
+    max_nesting: "Flat is better than nested (PEP 20). Handle the special cases first with early returns (guard clauses) so the main path is not indented three levels deep."

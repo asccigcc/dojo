@@ -1,0 +1,10 @@
+---
+slug: python-lesson-29-main-guard
+title: "29 · `if __name__ == \"__main__\":`"
+category: design
+position: 29
+practice:
+  ruff: []
+  ast: [main_guard]
+  explain:
+    main_guard: "Code at the top level runs on every import. Put the script part under `if __name__ == \"__main__\":` so importing the module has no side effects."

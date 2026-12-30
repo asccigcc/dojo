@@ -1,0 +1,11 @@
+---
+slug: python-lesson-07-pep484-type-hints
+title: "07 · PEP 484: type hints"
+category: style
+position: 7
+practice:
+  ruff: [ANN001, ANN201]
+  ast: []
+  explain:
+    ANN001: "Annotate every parameter, e.g. `prices: list[int]` (PEP 484)."
+    ANN201: "Annotate the return type of public functions, e.g. `-> int` or `-> str | None` (PEP 484)."

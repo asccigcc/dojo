@@ -1,0 +1,11 @@
+---
+slug: python-lesson-13-dict-helpers
+title: "13 · `dict.get`, `setdefault`, `defaultdict`"
+category: idioms
+position: 13
+practice:
+  ruff: []
+  ast: [no_membership_test, uses_dict_helpers]
+  explain:
+    no_membership_test: "Skip the `if key in d` dance: use `d.get(key, default)`, `d.setdefault(key, [])`, `defaultdict(list)`, or `Counter`."
+    uses_dict_helpers: "Use one of the dict helpers: `get`, `setdefault`, `collections.defaultdict`, or `collections.Counter`."

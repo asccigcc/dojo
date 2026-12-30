@@ -1,0 +1,12 @@
+---
+slug: python-lesson-21-dont-silence-errors
+title: "21 · Errors should never pass silently"
+category: errors
+position: 21
+practice:
+  ruff: [S110, BLE001]
+  ast: [uses_logging]
+  explain:
+    S110: "`except ...: pass` makes the failure invisible. At least log it, or re-raise (PEP 20: \"Errors should never pass silently\")."
+    BLE001: "Catch the specific failure (`json.JSONDecodeError`), not every `Exception`."
+    uses_logging: "Record the problem with a module logger, `logger = logging.getLogger(__name__)`, then `logger.warning(...)`."

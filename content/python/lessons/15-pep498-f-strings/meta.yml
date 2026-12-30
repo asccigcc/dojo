@@ -1,0 +1,13 @@
+---
+slug: python-lesson-15-pep498-f-strings
+title: "15 · PEP 498: f-strings"
+category: idioms
+position: 15
+practice:
+  ruff: [UP031, UP032]
+  ast: [no_str_concat_format, uses_fstring]
+  explain:
+    UP031: "Replace `%` formatting with an f-string: `f\"{name} owes ${cents / 100:.2f}\"`."
+    UP032: "Replace `.format(...)` with an f-string: `f\"Hi {name}\"`."
+    no_str_concat_format: "Don't glue text with `+` and `str()`; write one f-string: `f\"Member {member_id} ({tier})\"`."
+    uses_fstring: "Use an f-string (PEP 498) to build the text."

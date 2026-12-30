@@ -31,6 +31,23 @@ FactoryBot.define do
       test_path { "tests/test_counter.py" }
     end
 
+    trait :lesson do
+      sequence(:slug) { |n| "python-lesson-#{n}" }
+      kind { "lesson" }
+      language { "python" }
+      category { "design" }
+      sequence(:title) { |n| format("%02d · No mutable defaults", n) }
+      prelude_code { "import pytest\n" }
+      starter_code { "def add(item, items=[]):\n    items.append(item)\n    return items\n" }
+      test_code { "from practice import add\n" }
+      solution_code { "def add(item, items=None):\n    return [*(items or []), item]\n" }
+      expected_code { nil }
+      code_path { "work/practice.py" }
+      test_path { "tests/test_lesson.py" }
+      description_md { "**The practice.** Default to `None`.\n\n**Source.** PEP 8" }
+      practice_rules { { "ruff" => [ "B006" ], "ast" => [], "explain" => { "B006" => "Default to None." } } }
+    end
+
     trait :problem do
       sequence(:slug) { |n| "problem-#{n}" }
       kind { "problem" }

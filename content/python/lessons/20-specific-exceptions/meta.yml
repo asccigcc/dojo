@@ -1,0 +1,11 @@
+---
+slug: python-lesson-20-specific-exceptions
+title: "20 · Catch specific exceptions"
+category: errors
+position: 20
+practice:
+  ruff: [E722, BLE001]
+  ast: []
+  explain:
+    E722: "A bare `except:` also catches KeyboardInterrupt and SystemExit. Name the exception you expect, e.g. `except ValueError:` (PEP 8)."
+    BLE001: "`except Exception` hides bugs (a typo becomes a silent None). Catch the specific error, e.g. `except ZeroDivisionError:`."

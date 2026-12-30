@@ -16,6 +16,6 @@
       <p class="text-sm font-medium text-emerald-700"><%= t(".all_done") %></p>
     <% end %>
   <% elsif page.completed? %>
-    <p class="text-sm font-medium text-emerald-700"><%= t(".warmup_done") %></p>
+    <p class="text-sm font-medium text-emerald-700"><%= t(page.exercise.lesson? ? ".lesson_done" : ".warmup_done") %></p>
   <% end %>
 </section>

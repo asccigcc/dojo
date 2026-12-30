@@ -1,0 +1,11 @@
+---
+slug: python-lesson-12-unpacking
+title: "12 · Unpacking"
+category: idioms
+position: 12
+practice:
+  ruff: []
+  ast: [no_constant_index, uses_tuple_unpacking]
+  explain:
+    no_constant_index: "Give the parts names by unpacking (`drug, mg = pair`) instead of reaching in with `pair[0]` / `pair[1]`."
+    uses_tuple_unpacking: "Use tuple unpacking: `first, *rest = values`, `a, b = b, a`."

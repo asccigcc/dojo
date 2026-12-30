@@ -1,0 +1,11 @@
+---
+slug: python-lesson-26-pep557-dataclasses
+title: "26 · PEP 557: dataclasses"
+category: design
+position: 26
+practice:
+  ruff: []
+  ast: [uses_dataclass, no_dunder_boilerplate]
+  explain:
+    uses_dataclass: "Declare the fields with `@dataclass` and type hints; Python generates `__init__`, `__repr__`, and `__eq__` (PEP 557)."
+    no_dunder_boilerplate: "Delete the hand-written `__init__` / `__repr__` / `__eq__`; `@dataclass` writes them for you."

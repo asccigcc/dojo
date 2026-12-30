@@ -1,0 +1,13 @@
+---
+slug: python-lesson-08-truthiness
+title: "08 · Truthiness and `is None`"
+category: idioms
+position: 8
+practice:
+  ruff: [E711, E712, PLC1802]
+  ast: [no_len_compare]
+  explain:
+    E711: "Compare with `None` using `is` / `is not` (PEP 8, \"Programming Recommendations\"): `if owner is None:`."
+    E712: "Don't compare booleans with `== True` / `== False` (PEP 8). Use the value itself: `if item.get(\"urgent\"):`."
+    PLC1802: "Use the collection itself as the condition: `if items:` instead of `if len(items):`."
+    no_len_compare: "Empty sequences are false (PEP 8): write `if not items:` instead of `if len(items) == 0:`."

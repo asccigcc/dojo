@@ -15,11 +15,26 @@
       <span class="text-slate-600"><%= counts %></span>
       <% if submission.duration_ms %><span class="text-slate-400"><%= t(".duration", ms: submission.duration_ms) %></span><% end %>
     </div>
+    <% if checks.any? %>
+      <ul class="mb-3 space-y-1 text-sm" aria-label="<%= t(".checks") %>">
+        <li id="check_behavior" class="flex items-center gap-2">
+          <%= render StatusBadgeComponent.new(status: checks["behavior"]) %> <%= t(".behavior") %>
+        </li>
+        <li id="check_practice" class="flex items-center gap-2">
+          <%= render StatusBadgeComponent.new(status: checks["practice"]) %>
+          <%= t(".practice") %><% if violation_count.positive? %> <span class="text-slate-500"><%= t(".violations", count: violation_count) %></span><% end %>
+        </li>
+      </ul>
+    <% end %>
     <% failures.each do |failure| %>
-      <div class="mb-2 rounded-md border border-rose-200 bg-rose-50 p-2 text-sm">
-        <p class="font-mono font-semibold text-rose-900"><%= failure["name"] %></p>
-        <pre class="whitespace-pre-wrap font-mono text-xs text-rose-800"><%= failure["message"] %></pre>
-        <% if failure["location"].present? %><p class="font-mono text-xs text-rose-500"><%= failure["location"] %></p><% end %>
+      <div class="mb-2 rounded-md border p-2 text-sm <%= failure_classes(failure) %>">
+        <p class="font-mono font-semibold"><%= failure["name"] %></p>
+        <% if practice?(failure) %>
+          <p class="whitespace-pre-wrap text-xs"><%= failure["message"] %></p>
+        <% else %>
+          <pre class="whitespace-pre-wrap font-mono text-xs"><%= failure["message"] %></pre>
+        <% end %>
+        <% if failure["location"].present? %><p class="font-mono text-xs opacity-70"><%= failure["location"] %></p><% end %>
       </div>
     <% end %>
     <% if submission.output.present? %>

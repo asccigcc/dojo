@@ -1,0 +1,18 @@
+---
+slug: python-lesson-02-pep8-layout
+title: "02 · PEP 8: whitespace and layout"
+category: style
+position: 2
+practice:
+  ruff: [E225, E231, E302, E303, E701, E702, W291, W293]
+  preview: true
+  ast: []
+  explain:
+    E225: "Put one space around assignment and comparison operators: `subtotal = sum(prices)` (PEP 8, \"Whitespace in Expressions and Statements\")."
+    E231: "Put a space after every comma: `total(prices, tax)`."
+    E302: "Leave two blank lines before a top-level `def` or `class` (PEP 8, \"Blank Lines\")."
+    E303: "Too many blank lines: two around top-level definitions, one between methods."
+    E701: "Put the body of an `if` on its own line; avoid `if x: return y` on one line (PEP 8, \"Other Recommendations\")."
+    E702: "One statement per line; avoid `;`."
+    W291: "Remove trailing whitespace."
+    W293: "Blank lines should not contain spaces."

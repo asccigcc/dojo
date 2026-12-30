@@ -1,0 +1,12 @@
+---
+slug: python-lesson-09-enumerate-zip
+title: "09 · `enumerate` and `zip` instead of index loops"
+category: idioms
+position: 9
+practice:
+  ruff: []
+  ast: [no_range_len, uses_enumerate, uses_zip]
+  explain:
+    no_range_len: "Loop over the items themselves, not `range(len(...))` indexes."
+    uses_enumerate: "When you need a counter, use `enumerate(items, start=1)`."
+    uses_zip: "To walk two lists in step, use `zip(a, b)` (add `strict=True` to catch different lengths)."

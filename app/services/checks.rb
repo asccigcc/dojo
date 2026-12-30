@@ -7,6 +7,9 @@ module Checks
   # @param part [Integer] for problems, run parts 1..part
   # @return [Hash] JSON-ready body for POST /run
   def self.payload_for(exercise, code, part:)
-    exercise.warmup? ? Warmup.new(exercise, code).payload : Problem.new(exercise, code, part:).payload
+    return Warmup.new(exercise, code).payload if exercise.warmup?
+    return Lesson.new(exercise, code).payload if exercise.lesson?
+
+    Problem.new(exercise, code, part:).payload
   end
 end

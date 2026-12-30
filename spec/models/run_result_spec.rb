@@ -16,4 +16,11 @@ RSpec.describe RunResult do
 
     expect(described_class.new(status: "failed", stdout:).submission_attributes[:output]).to end_with("9 more bytes]")
   end
+
+  it "keeps a lesson's per-check outcome for the results panel" do
+    checks = { "behavior" => "passed", "practice" => "failed", "violations" => [ { "rule" => "B006" } ] }
+    result = described_class.from_response("status" => "failed", "checks" => checks)
+
+    expect(result.submission_attributes[:checks]).to eq(checks)
+  end
 end

@@ -1,0 +1,11 @@
+---
+slug: python-lesson-18-pep343-with
+title: "18 · PEP 343: `with` and context managers"
+category: errors
+position: 18
+practice:
+  ruff: [SIM115]
+  ast: [uses_with]
+  explain:
+    SIM115: "Open files with a context manager: `with open(path, encoding=\"utf-8\") as f:` (PEP 343)."
+    uses_with: "Use a `with` statement so the file is closed even when an exception is raised."

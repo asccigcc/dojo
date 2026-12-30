@@ -1,0 +1,14 @@
+---
+slug: python-lesson-06-pep257-docstrings
+title: "06 · PEP 257: docstrings"
+category: style
+position: 6
+practice:
+  ruff: [D100, D103, D200, D300, D400]
+  ast: []
+  explain:
+    D100: "Start the module with a one-line docstring that says what it is for (PEP 257)."
+    D103: "Give every public function a docstring (PEP 257)."
+    D200: "A docstring that fits on one line should be written on one line: `\"\"\"Return the daily dose in mg.\"\"\"`."
+    D300: "Use triple double quotes for docstrings: `\"\"\"...\"\"\"` (PEP 257)."
+    D400: "End the docstring's first line (its summary) with a period (PEP 257)."

@@ -78,4 +78,27 @@ RSpec.describe TodaysPractice do
       expect(python_today.warmup).to have_attributes(exercise: py_warmup, reason: :new)
     end
   end
+
+  describe "lessons" do
+    let!(:second) { create(:exercise, :lesson, position: 2) }
+    let!(:first) { create(:exercise, :lesson, position: 1) }
+
+    it "serves Python lessons in curriculum order" do
+      python_today = described_class.new(user, language: "python", now:)
+
+      expect(python_today).to be_lessons
+      expect(python_today.lesson).to have_attributes(exercise: first, reason: :new)
+    end
+
+    it "brings a passed lesson back when its review is due" do
+      progress(first, next_review_at: now - 1.day, last_attempted_at: now - 4.days, last_result: "passed")
+      progress(second, next_review_at: now + 5.days, last_attempted_at: now - 1.day, last_result: "passed")
+
+      expect(described_class.new(user, language: "python", now:).lesson).to have_attributes(exercise: first, reason: :due)
+    end
+
+    it "has no lessons for Ruby" do
+      expect(today).not_to be_lessons
+    end
+  end
 end

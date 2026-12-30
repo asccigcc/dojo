@@ -1,0 +1,11 @@
+---
+slug: python-lesson-17-any-all
+title: "17 · `any` and `all`"
+category: idioms
+position: 17
+practice:
+  ruff: [SIM110]
+  ast: [uses_any_all]
+  explain:
+    SIM110: "This loop re-implements a built-in: return `any(...)` or `all(...)` over a generator expression."
+    uses_any_all: "Use `any(cond for x in xs)` / `all(cond for x in xs)`."

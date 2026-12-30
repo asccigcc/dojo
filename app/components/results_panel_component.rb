@@ -20,6 +20,17 @@ class ResultsPanelComponent < ApplicationComponent
 
   def failures = Array(submission&.failure_details)
 
+  # Lessons report two checks: behavior (tests) and practice (rules).
+  def checks = submission&.checks.presence || {}
+
+  def violation_count = Array(checks["violations"]).size
+
+  def practice?(failure) = failure["kind"] == "practice"
+
+  def failure_classes(failure)
+    practice?(failure) ? "border-amber-200 bg-amber-50 text-amber-900" : "border-rose-200 bg-rose-50 text-rose-900"
+  end
+
   def invalid? = submission && !submission.persisted?
 
   def version = submission&.persisted? ? submission.stream_version : 0

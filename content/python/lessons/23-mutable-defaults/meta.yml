@@ -1,0 +1,10 @@
+---
+slug: python-lesson-23-mutable-defaults
+title: "23 · No mutable default arguments"
+category: design
+position: 23
+practice:
+  ruff: [B006]
+  ast: []
+  explain:
+    B006: "Default values are created once, when `def` runs, so every call shares this list or dict. Default to `None` and create a fresh one inside: `tags = [] if tags is None else tags`."

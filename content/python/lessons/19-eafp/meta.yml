@@ -1,0 +1,11 @@
+---
+slug: python-lesson-19-eafp
+title: "19 · EAFP vs LBYL"
+category: errors
+position: 19
+practice:
+  ruff: []
+  ast: [uses_try_except, no_membership_test]
+  explain:
+    uses_try_except: "Try the operation and handle the specific failure: `try: return int(config[\"port\"]) except (KeyError, ValueError): ...` (EAFP)."
+    no_membership_test: "Skip the look-before-you-leap checks (`if \"port\" in config and ...`); let the operation fail and catch that exception."

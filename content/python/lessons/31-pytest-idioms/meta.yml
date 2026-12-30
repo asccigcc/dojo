@@ -1,0 +1,13 @@
+---
+slug: python-lesson-31-pytest-idioms
+title: "31 · pytest idioms: plain asserts, fixtures, parametrize"
+category: testing
+position: 31
+practice:
+  ruff: [PT009]
+  ast: [uses_parametrize, uses_fixture, "max_test_functions:2"]
+  explain:
+    PT009: "pytest rewrites plain `assert` statements to show both values on failure; drop `self.assertEqual(...)` for `assert slugify(text) == expected`."
+    uses_parametrize: "Turn the copy-pasted tests into one `@pytest.mark.parametrize((\"text\", \"expected\"), [...])` test."
+    uses_fixture: "Move shared setup into a `@pytest.fixture` function and take it as a test argument."
+    max_test_functions: "These tests differ only in data; parametrize them into one or two test functions."

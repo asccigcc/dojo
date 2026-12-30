@@ -13,7 +13,9 @@ class RunScopeComponent < ApplicationComponent
   private
 
   def label
-    @page.exercise.problem? ? t(".runs_part", number: @page.current_part) : t(".runs_warmup")
+    return t(".runs_part", number: @page.current_part) if @page.exercise.problem?
+
+    @page.exercise.lesson? ? t(".runs_lesson") : t(".runs_warmup")
   end
 
   def version = @page.latest_submission&.stream_version || 0

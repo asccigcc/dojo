@@ -1,0 +1,11 @@
+---
+slug: python-lesson-16-sorted-key
+title: "16 · `sorted(key=...)`"
+category: idioms
+position: 16
+practice:
+  ruff: []
+  ast: [uses_sorted_key, no_nested_loops]
+  explain:
+    uses_sorted_key: "Sort with a key function: `sorted(fills, key=lambda f: (f[\"day\"], f[\"id\"]))`. Use a tuple for tie-breaks and `reverse=True` for descending."
+    no_nested_loops: "Don't hand-write a sort with nested loops; `sorted()` is stable, fast (Timsort), and already tested."

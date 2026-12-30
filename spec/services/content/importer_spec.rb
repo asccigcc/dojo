@@ -4,18 +4,29 @@ RSpec.describe Content::Importer do
   subject(:import) { described_class.new.call }
 
   it "loads all 10 Ruby problems with their parts and all 70 Ruby warm-up reps" do
-    expect(import).to include("ruby" => { problems: 10, warmups: 70 })
+    expect(import).to include("ruby" => { problems: 10, warmups: 70, lessons: 0 })
     expect(Exercise.in_language("ruby").problem.count).to eq(10)
     expect(Exercise.in_language("ruby").warmup.count).to eq(70)
     expect(Part.count).to eq(Exercise.problem.sum(:parts_count))
   end
 
   it "loads all 10 Python problems with their parts and all 69 Python warm-up reps" do
-    expect(import).to include("python" => { problems: 10, warmups: 69 })
+    expect(import).to include("python" => { problems: 10, warmups: 69, lessons: 31 })
     expect(Exercise.in_language("python").problem.sum(:parts_count)).to eq(40)
     expect(Exercise.find_by!(slug: "python-01-refill-tracker")).to have_attributes(
       language: "python", code_path: "work/refill_tracker.py", test_path: "tests/test_refill_tracker.py")
     expect(Exercise.find_by!(slug: "python-warmup-a01").prelude_code).to include("NUMS = [5, 3, 8, 1, 9, 2]")
+  end
+
+  it "loads the Python best-practice lessons in curriculum order with their rules" do
+    import
+    lessons = Exercise.in_language("python").lesson.in_catalog_order
+
+    expect(lessons.map(&:position)).to eq((1..31).to_a)
+    expect(lessons.first).to have_attributes(title: "01 · PEP 8: naming", category: "style", parts_count: 1,
+      code_path: "work/practice.py", test_path: "tests/test_lesson.py")
+    expect(lessons.first.practice_rules).to include("ruff" => %w[N801 N802 N803 N806])
+    expect(lessons.map(&:category).uniq).to eq(%w[style idioms errors design testing])
   end
 
   it "is idempotent" do

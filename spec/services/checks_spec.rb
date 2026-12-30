@@ -27,4 +27,12 @@ RSpec.describe Checks do
     expect(payload[:files]).to eq("prelude.py" => "WORDS = ['a', 'b', 'a']", "answer.py" => "Counter(WORDS)",
       "expected.py" => "{'a': 2, 'b': 1}")
   end
+
+  it "builds a lesson payload with the practice rules aimed at the learner's file" do
+    payload = described_class.payload_for(build(:exercise, :lesson), "code", part: 1)
+
+    expect(payload).to include(mode: "lesson", entry: "tests/test_lesson.py")
+    expect(payload[:files].keys).to eq(%w[tests/dojo_helper.py tests/test_lesson.py work/practice.py])
+    expect(payload[:practice]).to include("target" => "work/practice.py", "ruff" => [ "B006" ])
+  end
 end

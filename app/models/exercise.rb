@@ -1,9 +1,10 @@
-# A practice item: a one-shot warm-up rep or a multi-part problem. Content is
-# imported from versioned files under content/ (see Content::Importer).
+# A practice item: a one-shot warm-up rep, a multi-part problem, or a
+# best-practice lesson (refactor working code to apply one guideline). Content
+# is imported from versioned files under content/ (see Content::Importer).
 class Exercise < ApplicationRecord
   SLUG_FORMAT = /\A[a-z0-9][a-z0-9-]*\z/
 
-  enum :kind, { warmup: "warmup", problem: "problem" }, validate: true
+  enum :kind, { warmup: "warmup", problem: "problem", lesson: "lesson" }, validate: true
 
   has_many :parts, -> { order(:number) }, dependent: :delete_all, inverse_of: :exercise
   has_many :submissions, dependent: :delete_all

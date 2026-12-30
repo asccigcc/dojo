@@ -21,8 +21,14 @@ module Content
         .map { |meta| ProblemSource.new(meta.dirname, test_helper, language) }
     end
 
+    # @return [Array<LessonSource>] best-practice lessons, in curriculum order
+    def lesson_sources
+      @lesson_sources ||= @dir.glob("lessons/*/meta.yml").sort
+        .map { |meta| LessonSource.new(meta.dirname, test_helper, language) }
+    end
+
     # @return [Hash{Symbol=>Integer}]
-    def counts = { problems: problem_sources.size, warmups: warmup_sources.size }
+    def counts = { problems: problem_sources.size, warmups: warmup_sources.size, lessons: lesson_sources.size }
 
     private
 

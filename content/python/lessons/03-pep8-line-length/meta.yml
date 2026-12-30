@@ -1,0 +1,11 @@
+---
+slug: python-lesson-03-pep8-line-length
+title: "03 · PEP 8: line length"
+category: style
+position: 3
+practice:
+  ruff: [E501]
+  line_length: 79
+  ast: []
+  explain:
+    E501: "Keep lines at 79 characters or fewer (PEP 8, \"Maximum Line Length\"). Wrap long expressions inside parentheses instead of using backslashes."

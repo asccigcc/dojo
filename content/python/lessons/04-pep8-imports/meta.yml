@@ -1,0 +1,13 @@
+---
+slug: python-lesson-04-pep8-imports
+title: "04 · PEP 8: imports"
+category: style
+position: 4
+practice:
+  ruff: [E401, E402, F401, I001]
+  ast: []
+  explain:
+    E401: "One import per line (PEP 8, \"Imports\"): `import os` and `import sys` on separate lines."
+    E402: "Imports go at the top of the file, after the module docstring (PEP 8)."
+    F401: "Remove imports you do not use; they mislead readers and slow startup."
+    I001: "Sort and group imports: standard library, then third-party, then local, with each group sorted (PEP 8 grouping; ruff sorts the way isort does)."

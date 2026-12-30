@@ -1,7 +1,7 @@
 # The full exercise list grouped by language, then kind, then category, with
 # the learner's progress attached in a single extra query.
 class Catalog
-  KIND_ORDER = %w[warmup problem].freeze
+  KIND_ORDER = %w[warmup problem lesson].freeze
 
   Item = Data.define(:exercise, :progress)
   Section = Data.define(:language, :kind, :groups)

@@ -33,4 +33,21 @@ RSpec.describe "Imported content checks" do
       expect(result.status).to eq("failed"), -> { result.stderr }
     end
   end
+
+  Content::Importer.new.lesson_sources.each do |source|
+    it "lesson #{source.slug}: the reference solution passes both checks" do
+      result = check(Exercise.find_by!(slug: source.slug), source.attributes[:solution_code])
+
+      expect([ result.status, result.checks["behavior"], result.checks["practice"] ]).to eq(%w[passed passed passed]),
+        -> { result.failures.inspect }
+    end
+
+    it "lesson #{source.slug}: the starter fails the practice check#{' (and keeps the behavior)' if source.starter_passes_behavior?}" do
+      result = check(Exercise.find_by!(slug: source.slug), source.attributes[:starter_code])
+
+      expect(result.checks["practice"]).to eq("failed"), -> { result.failures.inspect }
+      expect(result.checks["violations"]).not_to be_empty
+      expect(result.checks["behavior"]).to eq("passed") if source.starter_passes_behavior?
+    end
+  end
 end

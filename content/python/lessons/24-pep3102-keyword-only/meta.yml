@@ -1,0 +1,11 @@
+---
+slug: python-lesson-24-pep3102-keyword-only
+title: "24 · PEP 3102: keyword-only arguments"
+category: design
+position: 24
+practice:
+  ruff: [FBT002]
+  ast: [keyword_only]
+  explain:
+    FBT002: "A positional boolean flag reads as a mystery at the call site (`schedule_visit(\"ana\", 3, True, False)`). Put `*` before the flags so callers must name them."
+    keyword_only: "Make the flags keyword-only: `def schedule_visit(patient, day, *, urgent=False, notify=True):`."

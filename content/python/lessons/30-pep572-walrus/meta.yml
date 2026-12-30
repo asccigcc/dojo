@@ -1,0 +1,10 @@
+---
+slug: python-lesson-30-pep572-walrus
+title: "30 · PEP 572: the walrus operator, sparingly"
+category: design
+position: 30
+practice:
+  ruff: []
+  ast: [uses_walrus]
+  explain:
+    uses_walrus: "Use `:=` where it removes a repeated computation or a duplicated read before and inside a loop, and no more than once or twice in a module."

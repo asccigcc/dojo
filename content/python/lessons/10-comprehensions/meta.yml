@@ -1,0 +1,11 @@
+---
+slug: python-lesson-10-comprehensions
+title: "10 · Comprehensions (and when not to)"
+category: idioms
+position: 10
+practice:
+  ruff: [PERF401]
+  ast: [uses_comprehension]
+  explain:
+    PERF401: "Build the list with a comprehension: `[m[\"id\"] for m in members if m[\"active\"]]`."
+    uses_comprehension: "Use a list or dict comprehension for a simple filter-and-transform loop: `{m[\"id\"]: m[\"name\"] for m in members}`."

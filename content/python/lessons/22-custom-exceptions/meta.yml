@@ -1,0 +1,10 @@
+---
+slug: python-lesson-22-custom-exceptions
+title: "22 · Custom exception classes"
+category: errors
+position: 22
+practice:
+  ruff: []
+  ast: [defines_exception]
+  explain:
+    defines_exception: "Define a domain exception, e.g. `class OutOfStockError(ValueError):`, and raise it so callers can catch exactly this failure."

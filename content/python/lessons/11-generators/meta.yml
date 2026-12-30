@@ -1,0 +1,12 @@
+---
+slug: python-lesson-11-generators
+title: "11 · Generators for large data"
+category: idioms
+position: 11
+practice:
+  ruff: [C419]
+  ast: [uses_yield, no_list_comp_in_reducer]
+  explain:
+    C419: "`any()` / `all()` can stop at the first match; pass them a generator expression, not a list."
+    uses_yield: "Make `parse_amounts` a generator (`yield` each amount) so callers can stream a large file without building a list."
+    no_list_comp_in_reducer: "Drop the square brackets: `sum(x for x in xs)` streams values instead of building a throwaway list."

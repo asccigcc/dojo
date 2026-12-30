@@ -1,0 +1,13 @@
+---
+slug: python-lesson-27-pep428-pathlib
+title: "27 · PEP 428: `pathlib` instead of `os.path`"
+category: design
+position: 27
+practice:
+  ruff: [PTH103, PTH110, PTH118, PTH123]
+  ast: []
+  explain:
+    PTH103: "Use `path.mkdir(parents=True, exist_ok=True)` instead of `os.makedirs`."
+    PTH110: "Use `path.exists()` instead of `os.path.exists(path)`."
+    PTH118: "Join paths with `/`: `Path(folder) / f\"{name}.txt\"`."
+    PTH123: "Use `path.read_text()` / `path.write_text()` (or `path.open()`) instead of `open(path)`."

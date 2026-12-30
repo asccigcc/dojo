@@ -13,7 +13,7 @@ module Content
 
     # @return [Hash{String=>Hash}] per language: { problems: n, warmups: n }
     def call
-      Exercise.transaction { (problem_sources + warmup_sources).each { |source| upsert(source) } }
+      Exercise.transaction { (problem_sources + warmup_sources + lesson_sources).each { |source| upsert(source) } }
       libraries.to_h { |library| [ library.language.key, library.counts ] }
     end
 
@@ -29,6 +29,9 @@ module Content
 
     # @return [Array<ProblemSource>]
     def problem_sources = libraries.flat_map(&:problem_sources)
+
+    # @return [Array<LessonSource>]
+    def lesson_sources = libraries.flat_map(&:lesson_sources)
 
     private
 

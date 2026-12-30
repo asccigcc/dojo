@@ -21,6 +21,12 @@ class TodaysPractice
   # @return [Pick, nil]
   def problem = @problem ||= pick("problem")
 
+  # @return [Pick, nil] the next best-practice lesson (fixed curriculum order), or a due review
+  def lesson = @lesson ||= pick("lesson")
+
+  # @return [Boolean] whether this language has a best-practice curriculum
+  def lessons? = exercises.lesson.exists?
+
   # @return [Array<Progress>] exercises fully passed today, exercise preloaded
   def done_today
     progresses.where(last_attempted_at: start_of_day.., last_result: "passed").where("progresses.next_review_at > ?", @now)

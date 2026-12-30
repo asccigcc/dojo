@@ -1,0 +1,11 @@
+---
+slug: python-lesson-28-logging
+title: "28 · `logging` instead of `print`"
+category: design
+position: 28
+practice:
+  ruff: [T201]
+  ast: [uses_logging]
+  explain:
+    T201: "Diagnostics go through `logging`, not `print()`; libraries should never write to stdout on their own."
+    uses_logging: "Create a module logger once, `logger = logging.getLogger(__name__)`, then use `logger.warning(...)` / `logger.info(...)` with %-style arguments."

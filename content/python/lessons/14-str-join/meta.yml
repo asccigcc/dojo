@@ -1,0 +1,11 @@
+---
+slug: python-lesson-14-str-join
+title: "14 · `str.join` instead of `+=` in loops"
+category: idioms
+position: 14
+practice:
+  ruff: []
+  ast: [no_str_concat_in_loop, uses_join]
+  explain:
+    no_str_concat_in_loop: "Don't grow a string with `+=` inside a loop; collect the pieces and `\"\".join(...)` them (PEP 8, \"Programming Recommendations\")."
+    uses_join: "Use `separator.join(pieces)`, for example `\",\".join(str(v) for v in values)`."

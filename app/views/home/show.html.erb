@@ -7,9 +7,12 @@
   <%= render LanguageToggleComponent.new(current: @today.language) %>
 </div>
 
-<div class="grid gap-4 md:grid-cols-2">
+<div class="grid gap-4 <%= @today.lessons? ? "md:grid-cols-3" : "md:grid-cols-2" %>">
   <%= render ExerciseCardComponent.new(pick: @today.warmup, kind: "warmup") %>
   <%= render ExerciseCardComponent.new(pick: @today.problem, kind: "problem") %>
+  <% if @today.lessons? %>
+    <%= render ExerciseCardComponent.new(pick: @today.lesson, kind: "lesson") %>
+  <% end %>
 </div>
 
 <% if (done = @today.done_today).any? %>

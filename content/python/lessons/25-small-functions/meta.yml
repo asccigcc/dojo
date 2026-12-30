@@ -1,0 +1,11 @@
+---
+slug: python-lesson-25-small-functions
+title: "25 · Small functions that do one thing"
+category: design
+position: 25
+practice:
+  ruff: []
+  ast: ["max_statements:6", "min_functions:3"]
+  explain:
+    max_statements: "This function does too much. Pull each step (parse a line, compute a discount, ...) into its own named function."
+    min_functions: "Split the work into a few small, named functions: parsing, totals, and discount rules."

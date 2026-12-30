@@ -49,6 +49,12 @@ en:
     duration: "%{ms} ms"
     output: Output
     counts_without_assertions: "%{runs} runs, %{failures} failures, %{errors} errors, %{skips} skips"
+    checks: Checks
+    behavior: Behavior preserved (tests)
+    practice: Practice applied (rules)
+    violations:
+      one: "(1 issue)"
+      other: "(%{count} issues)"
   parts_component:
     current: Part %{number} of %{total}
     locked:
@@ -56,6 +62,7 @@ en:
       other: "%{count} more parts unlock one at a time as you pass."
     all_done: All parts passed. Nice work.
     warmup_done: Passed. This rep comes back on your review schedule.
+    lesson_done: Practice applied. This lesson comes back on your review schedule.
   solution_gate_component:
     heading: Solution and notes
     reveal: Reveal solution
@@ -86,6 +93,8 @@ en:
     problem: Problem
     warmup_plural: Warm-ups
     problem_plural: Problems
+    lesson: Best practice
+    lesson_plural: Best practices
   categories:
     ruby:
       hashes: 'Set A: hashes and counting'
@@ -126,6 +135,11 @@ en:
       records: Records and lookups
       membership: Set membership
       versioning: Versioning
+      style: Style (PEP 8, 20, 257, 484)
+      idioms: Idioms
+      errors: Resources and errors
+      design: Functions and design
+      testing: Testing
   exercise_card_component:
     start: Start
     reasons:
@@ -135,6 +149,7 @@ en:
   run_scope_component:
     runs_part: Run checks parts 1 to %{number}.
     runs_warmup: Run checks your last expression.
+    runs_lesson: 'Run checks two things: the tests still pass, and the practice is applied.'
   languages:
     ruby: Ruby
     python: Python

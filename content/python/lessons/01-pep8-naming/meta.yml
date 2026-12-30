@@ -1,0 +1,13 @@
+---
+slug: python-lesson-01-pep8-naming
+title: "01 · PEP 8: naming"
+category: style
+position: 1
+practice:
+  ruff: [N801, N802, N803, N806]
+  ast: []
+  explain:
+    N801: "Class names use CapWords (PEP 8): `RefillTracker`, not `refill_tracker`."
+    N802: "Function and method names are lowercase_with_underscores (PEP 8): `add_fill`, not `addFill`."
+    N803: "Argument names are lowercase_with_underscores (PEP 8): `rx_id`, not `rxId`."
+    N806: "Local variables are lowercase_with_underscores (PEP 8): `days`, not `Days`."
