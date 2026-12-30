@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from . import InvalidRequest
 
-MODES = ("pytest", "expression")
+MODES = ("pytest", "expression", "lesson")
 ALLOWED_ENV = ("PART",)
 PATH_FORMAT = re.compile(r"\A[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*\.py\Z")
 ENV_VALUE = re.compile(r"\A[\w.-]{0,32}\Z")
@@ -14,6 +14,10 @@ EXPRESSION_FILES = ("answer.py", "expected.py")
 MAX_FILES = 16
 MAX_FILE_BYTES = 200_000
 TIMEOUT_RANGE = (1, 10)
+RULE_CODE = re.compile(r"\A[A-Z]{1,4}[0-9]{0,4}\Z")
+CHECK_SPEC = re.compile(r"\A[a-z_]{1,40}(:[0-9]{1,3})?\Z")
+MAX_RULES = 40
+MAX_EXPLANATION = 600
 DEFAULT_TIMEOUT = 5
 
 
@@ -24,6 +28,7 @@ class RunRequest:
     env: dict
     timeout_s: int
     entry: str | None
+    practice: dict | None = None
 
     @classmethod
     def parse(cls, body: bytes) -> "RunRequest":
@@ -43,7 +48,8 @@ class RunRequest:
         files = _check_files(payload.get("files"))
         return cls(mode=mode, files=files, env=_check_env(payload.get("env") or {}),
                    timeout_s=_check_timeout(payload.get("timeout_s")),
-                   entry=_check_entry(mode, files, payload.get("entry")))
+                   entry=_check_entry(mode, files, payload.get("entry")),
+                   practice=_check_practice(mode, files, payload.get("practice")))
 
 
 def _check_mode(mode):
@@ -94,3 +100,44 @@ def _check_entry(mode, files, entry):
     if entry not in files:
         raise InvalidRequest("entry must name one of the files")
     return entry
+
+
+def _check_practice(mode, files, practice):
+    """Lesson mode only: which ruff rules and AST checks define "practice applied"."""
+    if mode != "lesson":
+        return None
+    if not isinstance(practice, dict) or practice.get("target") not in files:
+        raise InvalidRequest("lesson mode needs practice.target naming one of the files")
+    ruff = _string_list(practice.get("ruff", []), RULE_CODE, "practice.ruff")
+    checks = _string_list(practice.get("ast", []), CHECK_SPEC, "practice.ast")
+    if not ruff and not checks:
+        raise InvalidRequest("practice needs at least one ruff rule or AST check")
+    return {"target": practice["target"], "ruff": ruff, "ast": checks, "preview": practice.get("preview") is True,
+            "line_length": _check_line_length(practice.get("line_length")),
+            "explain": _check_explain(practice.get("explain") or {})}
+
+
+def _string_list(values, pattern, label):
+    if not isinstance(values, list) or len(values) > MAX_RULES:
+        raise InvalidRequest(f"{label} must be a short list")
+    for value in values:
+        if not isinstance(value, str) or not pattern.match(value):
+            raise InvalidRequest(f"bad {label} entry: {value!r}")
+    return values
+
+
+def _check_line_length(value):
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or not 40 <= value <= 200:
+        raise InvalidRequest("practice.line_length must be an integer from 40 to 200")
+    return value
+
+
+def _check_explain(explain):
+    if not isinstance(explain, dict) or len(explain) > MAX_RULES:
+        raise InvalidRequest("practice.explain must be a short object")
+    for key, text in explain.items():
+        if not isinstance(text, str) or len(text) > MAX_EXPLANATION:
+            raise InvalidRequest(f"practice.explain[{key!r}] must be a short string")
+    return explain

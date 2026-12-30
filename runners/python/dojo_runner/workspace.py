@@ -7,6 +7,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 RESULT_FILE = ".dojo-result.json"
+PRACTICE_FILE = ".dojo-practice.json"
 MAX_RESULT_BYTES = 1_000_000
 
 
@@ -23,6 +24,16 @@ class Workspace:
     @property
     def result_path(self) -> Path:
         return self.dir / RESULT_FILE
+
+    def write_practice(self, practice: dict) -> None:
+        """Lesson rules for harness/dojo_practice.py, written by the runner itself."""
+        (self.dir / PRACTICE_FILE).write_text(json.dumps(practice))
+
+    def take_result(self) -> dict | None:
+        """Reads and removes the verdict, so a second run in this workspace starts clean."""
+        verdict = self.read_result()
+        self.result_path.unlink(missing_ok=True)
+        return verdict
 
     def read_result(self) -> dict | None:
         """The harness verdict, or None if it never got written."""

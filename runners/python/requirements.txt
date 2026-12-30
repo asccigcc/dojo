@@ -1,2 +1,4 @@
 # The runner itself is stdlib-only; pytest runs learners' problem checks.
 pytest==9.2.0
+# Lesson practice checks (best-practice rules).
+ruff==0.17.8
