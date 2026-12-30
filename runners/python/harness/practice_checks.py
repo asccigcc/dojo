@@ -281,12 +281,19 @@ def uses_logging(tree):
                    "no logging.getLogger(...) found")
 
 
+DEFINITIONS = (ast.Import, ast.ImportFrom, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef,
+               ast.Assign, ast.AnnAssign)
+
+
 @check("main_guard")
 def main_guard(tree):
     def is_guard(node):
         return isinstance(node, ast.If) and "__name__" in ast.unparse(node.test) and "__main__" in ast.unparse(node.test)
+
+    def is_docstring(node):
+        return isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str)
     loose = [(n.lineno, "code that runs on import") for n in tree.body
-             if isinstance(n, ast.Expr) and isinstance(n.value, ast.Call)]
+             if not (isinstance(n, DEFINITIONS) or is_guard(n) or is_docstring(n))]
     return loose or missing(tree, is_guard, 'no `if __name__ == "__main__":` block found')
 
 
