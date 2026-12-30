@@ -30,6 +30,7 @@ class SmokeSession
   def request(req)
     req["Cookie"] = @cookies.map { |k, v| "#{k}=#{v}" }.join("; ")
     res = Net::HTTP.start(@base.host, @base.port, read_timeout: 30) { |http| http.request(req) }
+    res.body&.force_encoding(Encoding::UTF_8) # pages contain UTF-8 (e.g. "Practice ·")
     remember(res)
     res
   end
@@ -45,6 +46,7 @@ class SmokeTest
   PROBLEM = "/exercises/01-refill-tracker"
   PY_WARMUP = "/exercises/python-warmup-c01"
   PY_PROBLEM = "/exercises/python-01-refill-tracker"
+  PY_LESSONS = %w[python-lesson-23-mutable-defaults python-lesson-04-pep8-imports python-lesson-31-pytest-idioms].freeze
   PY_HOSTILE = {
     "python: while True: pass times out" => [ "while True:\n    pass", ->(r) { r.include?("Timed out") } ],
     "python: writing /app/x fails" => [ "open('/app/x', 'w').write('')", ->(r) { r.match?(/OSError|PermissionError|Read-only/) } ],
@@ -68,6 +70,7 @@ class SmokeTest
     warmup_flow
     hostile_snippets
     python_flows
+    lesson_flows
     puts(@failures.zero? ? "ALL CHECKS PASSED" : "#{@failures} CHECK(S) FAILED")
     exit(@failures.zero? ? 0 : 1)
   end
@@ -130,6 +133,22 @@ class SmokeTest
     warmup = run(PY_WARMUP, "from collections import Counter\nCounter(WORDS).most_common(2)")
     check("python: warm-up answer passes", warmup.include?("Passed"), summary(warmup))
     python_hostile_snippets
+  end
+
+  # Starter: behavior passes, practice fails with an explanation. Solution: both pass.
+  def lesson_flows
+    PY_LESSONS.each do |slug|
+      path = "/exercises/#{slug}"
+      @http.get(path)
+      starter = run(path, lesson_file(slug, "starter.py"))
+      check("lesson #{slug}: starter fails the practice check", starter.include?("Practice ·") && starter.include?("Failed"), summary(starter))
+      solution = run(path, lesson_file(slug, "solution.py"))
+      check("lesson #{slug}: solution passes both checks", solution.include?("Passed") && !solution.include?("Practice ·"), summary(solution))
+    end
+  end
+
+  def lesson_file(slug, name)
+    File.read(File.expand_path("../content/python/lessons/#{slug.delete_prefix('python-lesson-')}/#{name}", __dir__))
   end
 
   def python_hostile_snippets

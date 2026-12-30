@@ -112,6 +112,26 @@ The specs are hermetic, so no runner is needed:
   Progress in one language never affects the other's picks.
 - **Catalog** is grouped by language, then kind, then category.
 
+### Python best practices (lessons)
+
+**Python · Best practices** is a numbered curriculum of 31 lessons. Each one teaches a single guideline, and most cite their official source (a PEP, the Python docs, or the pytest docs). The groups are:
+- **Style:** PEP 8 naming, layout, line length, and imports; PEP 20; PEP 257; PEP 484.
+- **Idioms:** truthiness, `enumerate` and `zip`, comprehensions, generators, unpacking, dict helpers, `join`, f-strings, `sorted(key=...)`, and `any`/`all`.
+- **Resources and errors:** `with`, EAFP, specific exceptions, not silencing errors, and custom exceptions.
+- **Functions and design:** mutable defaults, keyword-only arguments, small functions, dataclasses, `pathlib`, `logging`, the main guard, and the walrus operator.
+- **Testing:** pytest idioms.
+
+A lesson page shows the practice, why it matters, the source, and a before → after example. The editor then starts with working but unidiomatic code, and your task is to refactor it.
+
+Run performs **two checks**, and the results panel shows both:
+1. **Behavior preserved:** the lesson's pytest tests run against your code.
+2. **Practice applied:** the lesson's rules run against your file.
+   - These are **ruff** rule codes where ruff has them, such as `N802`, `E501`, `B006`, `E722`, `SIM115`, `UP032`, `PTH118`, and `T201`.
+   - The rest are small **AST checks** in `runners/python/harness/practice_checks.py`, such as `uses_with`, `no_range_len`, `uses_dataclass`, `main_guard`, and `max_statements:6`.
+   - Each failed rule shows the lesson's own explanation.
+
+The practice check runs first, in the sandbox. It only parses your file and never executes it, so code that rewrites itself on import cannot fool it. A pass on both checks moves the lesson up the review ladder, like a warm-up. The next lesson in order appears on Today as a third card.
+
 ## Adding exercises
 
 Content is versioned under `content/<language>/` and loaded by
@@ -153,6 +173,30 @@ them. Answers must do their own imports.
 
 The shared helpers are `content/ruby/problems/test_helper.rb` and
 `content/python/problems/dojo_helper.py`.
+
+**A best-practice lesson (Python):** `content/python/lessons/NN-slug/`
+
+| File | Purpose |
+|---|---|
+| `meta.yml` | `slug` (`python-lesson-NN-...`), `title` (`"NN · ..."`), `category` (`style` / `idioms` / `errors` / `design` / `testing`), `position` (curriculum order), and `practice:` (see below) |
+| `lesson.md` | **The practice**, **Why**, **Source** (cite only what you are sure of), `## Before → after`, `## Your exercise` |
+| `starter.py` | working but unidiomatic code; must pass `test.py` and fail the practice rules |
+| `solution.py` | the refactored reference; must pass both |
+| `test.py` | pytest behavior tests: `from dojo_helper import part` first, then `from practice import ...` (the learner's file is `work/practice.py`) |
+
+```yaml
+practice:
+  ruff: [B006]                 # ruff rule codes (verify they exist: `ruff rule B006`)
+  preview: false               # true if any selected rule is preview-only (e.g. E225, E231, E302, E303)
+  line_length: 79              # optional, for E501
+  ast: [uses_with, "max_statements:6"]   # checks from runners/python/harness/practice_checks.py
+  explain:                     # friendly message per rule or check, shown in the results panel
+    B006: "Default to None and create the list inside."
+```
+
+To add a new AST check, register it with `@check("name")` in `practice_checks.py`, and add a bad/good case to
+`runners/python/tests/test_practice_checks.py`. `spec/content/reference_solutions_spec.rb`
+proves, for every lesson, that the solution passes both checks and the starter fails the practice check while keeping its behavior. Set `starter_passes_behavior: false` in `meta.yml` only when that cannot hold.
 
 `spec/content/reference_solutions_spec.rb` runs every reference answer and
 solution, in both languages, through that language's real runner harness. It
